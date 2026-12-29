@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier 酒馆主题包 · 第一辑（10 套）</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f13;--panel:#161821;--ink:#e8e6e1;--muted:#8b8f9a;--line:#272a35;--acc:#c9a96e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Noto Sans SC",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 24px 80px}
+h1{font:900 clamp(28px,4vw,44px)/1.15 "Noto Serif SC",serif;margin:0 0 8px;letter-spacing:.04em}
+.sub{color:var(--muted);font-size:15px;max-width:70ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 40px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--acc);color:var(--acc)}
+.btn.primary{background:var(--acc);color:#111}.btn:hover{filter:brightness(1.1)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#000}
+.card .body{padding:14px 16px 16px}
+.card h3{margin:0 0 2px;font:600 18px "Noto Serif SC",serif;display:flex;justify-content:space-between;align-items:baseline}
+.card h3 small{font:400 12px "Noto Sans SC";color:var(--muted);letter-spacing:.1em}
+.card p{margin:6px 0 12px;color:var(--muted);font-size:13px}
+.card a.dl{font-size:13px;color:var(--acc);text-decoration:none;margin-right:14px}
+.steps{margin:56px 0 0;padding-top:32px;border-top:1px solid var(--line)}
+.steps h2{font:600 22px "Noto Serif SC";margin:0 0 14px}
+.steps ol{padding-left:22px;color:var(--muted)}.steps li{margin:4px 0}.steps b{color:var(--ink)}
+.foot{margin-top:48px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<h1>Atelier 酒馆主题包 · 第一辑</h1>
+<p class="sub">10 套可直接导入 SillyTavern 的 UI 主题。每套的配色、字体、版式、状态栏样式都从题材推导——仙侠是卷轴，赛博是霓虹边栏，恐怖是灯笼单栏。不是换皮。</p>
+<div class="cta">
+  <a class="btn primary" href="https://github.com/okgee/atelier-beautifier/raw/main/theme-pack/atelier-st-themes-vol1.zip">⤓ 下载全部 10 套（zip）</a>
+  <a class="btn" href="https://okgee.github.io/atelier-beautifier/">⟡ 用 Atelier 给自己的角色卡生成主题</a>
+</div>
+<div class="grid" id="grid"></div>
+<div class="steps">
+  <h2>安装</h2>
+  <ol>
+    <li>酒馆 → <b>User Settings</b>（人像图标）→ <b>UI Theme</b> → <b>Import a theme file</b></li>
+    <li>选 <code>themes/atelier-&lt;题材&gt;.json</code>，刷新页面（Ctrl+F5）</li>
+    <li>建议在 User Settings 里<b>关闭 No Blur Effect</b>，保留毛玻璃</li>
+    <li>状态栏样式作用于正则生成的 <code>&lt;status&gt;</code> 块（<code>.status-bar</code>）</li>
+  </ol>
+  <h2 style="margin-top:28px">授权</h2>
+  <p class="sub">免费用于个人酒馆，可自行修改。请勿二次分发或打包转售。想要特定角色卡的专属主题？用上面的 Atelier 自己生成，或在爱发电找我定制。</p>
+</div>
+<p class="foot">作者 zhengshou · 主题由 Atelier 生成 · 2026-12</p>
+</div>
+<script>
+const T=[
+ ['xianxia','青冥剑宗','仙侠','云岫','卷轴侧栏 · 宣纸朱砂 · 思源宋体'],
+ ['wuxia','沧浪剑歌','武侠','铁衣','卷轴侧栏 · 铁灰暗朱 · 笔锋竖线'],
+ ['fantasy','灰烬王座','奇幻','炉火','徽记横幅 · 羊皮纸暖金 · 金角装饰'],
+ ['horror','雾中宅','恐怖','烛影','灯笼单栏 · 黑底暗红 · 强暗角'],
+ ['historical','长安异闻录','历史','碑铭','铭牌侧栏 · 石灰色 · 竖线铭文'],
+ ['scifi','远航者','科幻','霜轨','四角 HUD · 深蓝冷光 · 等宽读数'],
+ ['cyberpunk','霓虹雨','赛博朋克','霓虹雨','出血边栏 · 品红青霓虹 · 标题 glitch'],
+ ['noir','雾港来信','悬疑','雾港','信箱居中 · 黑底金字 · 金斜体台词'],
+ ['romance','春日来信','恋爱','樱讯','浮动卡片 · 樱粉雾蓝 · 圆角大留白'],
+ ['modern','深夜便利店','现代','白噪','浮动卡片 · 纯白极简 · 克制'],
+];
+const base='https://raw.githubusercontent.com/okgee/atelier-beautifier/main/theme-pack/';
+document.getElementById('grid').innerHTML=T.map(([k,title,genre,theme,desc])=>`
+<div class="card"><img src="${base}preview-jpg/${k}-desktop.jpg" alt="${title}" loading="lazy">
+<div class="body"><h3>${title}<small>${theme}</small></h3><p>${genre} · ${desc}</p>
+<a class="dl" href="${base}themes/atelier-${k}.json" download>⤓ 主题 JSON</a><a class="dl" href="${base}preview/${k}.html" target="_blank">预览 ↗</a></div></div>`).join('');
+function dl(e){e.preventDefault();const a=document.createElement('a');a.href='https://github.com/okgee/atelier-beautifier/raw/main/theme-pack/README.md';return true}
+</script></body></html>
