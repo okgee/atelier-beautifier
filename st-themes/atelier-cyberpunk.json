@@ -1,0 +1,22 @@
+{
+  "name": "Atelier · 霓虹雨",
+  "main_text_color": "#f1e9ff",
+  "italics_text_color": "#f6a8de",
+  "quote_text_color": "#cfc5e3",
+  "blurred_text_color": "#9d8fb8",
+  "shadow_color": "rgba(0,0,0,0.5)",
+  "chat_tint_color": "#0b0714",
+  "user_mes_blur_tint_color": "#ff2fa0",
+  "bot_mes_blur_tint_color": "#140a22",
+  "shadow_width": 1,
+  "font_scale": 1,
+  "blur_strength": 10,
+  "chat_width": 100,
+  "chat_display": "default",
+  "avg_bg_prompt_darker": false,
+  "no_borders": true,
+  "waifu_mode": false,
+  "avatar_style": "rounded",
+  "font": "\"JetBrains Mono\", monospace",
+  "custom_css": "/* Atelier theme \"霓虹雨\" — generated for \"霓虹雨\" (赛博朋克 / hud-edges) */\n/* Fonts */\n#chat, .mes, .mes_text { font-family: \"Noto Sans SC\", system-ui, sans-serif !important; }\n.mes_text .name, .mes .ch_name, #chat .mes .name_text { font-family: \"JetBrains Mono\", monospace !important; letter-spacing: .06em; }\n\n/* Message bubbles */\n.mes { --mes-radius: 0px; backdrop-filter: blur(6px); }\n.mes[is_user=\"true\"] .mes_block .mes_text,\n.mes[is_user=\"true\"] { background: #ff2fa022 !important; border-left: 3px solid #27e6ff !important; border-radius: 0px 0px 4px 0px !important; }\n.mes[is_user=\"false\"] .mes_block .mes_text,\n.mes[is_user=\"false\"] { background: #140a22 !important; border-left: 3px solid #ff2fa0 !important; border-radius: 0px 0px 0px 4px !important; }\n.mes .mes_text { color: #f1e9ff !important; }\n.mes[is_user=\"true\"] .mes_text { color: #f1e9ff !important; }\n\n/* Narration (italic) lines */\n.mes_text em, .mes_text i { color: #9d8fb8; font-style: italic; letter-spacing: .04em; }\n.mes_text em::before, .mes_text i::before { content: \"〔 \"; }\n.mes_text em::after, .mes_text i::after { content: \" 〕\"; }\n\n/* Avatar */\n.mes .avatar { border: 2px solid #ffd166; box-shadow: 0 0 0 1px rgba(255,47,160,.28); }\n\n/* Status-bar hint: style <status> blocks produced by regex */\n.status-bar, .stat-bar, [class*=\"status\"] .bar { background: rgba(24,12,40,.72); border: 1px solid rgba(255,47,160,.28); border-radius: 0px; font-family: \"JetBrains Mono\", monospace; color: #f1e9ff; }\n.status-bar .bar-fill, .stat-bar .bar-fill { background: linear-gradient(90deg, #ff2fa0, #27e6ff); }\n\n/* HUD: thin lines, mono readouts */\n.mes { border-radius: 2px !important; background: transparent !important; backdrop-filter: none !important; }\n.mes[is_user=\"true\"] { border: 1px solid #27e6ff !important; border-right-width: 3px !important; color: #27e6ff !important; }\n.mes[is_user=\"false\"] { border-left: 1px solid rgba(255,47,160,.28) !important; }\n.mes .mes_text { font-family: \"JetBrains Mono\", monospace !important; letter-spacing: .02em; }\n#chat { background-image: repeating-linear-gradient(90deg, transparent 0 119px, rgba(255,47,160,.28) 119px 120px), repeating-linear-gradient(0deg, transparent 0 119px, rgba(255,47,160,.28) 119px 120px); }\n\n\n\n/* Atelier: paper grain */\n#chat::before { content: \"\"; position: fixed; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>\"); }\n#chat::after { content: \"\"; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.5) 100%); }\n/* Atelier — theme ends */"
+}

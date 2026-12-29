@@ -3,6 +3,7 @@
 import { analyze } from './design.js';
 import { render } from './render.js';
 import { compileEdit, applyEdit, diffSpecs } from './edit.js';
+import { toSillyTavernTheme } from './export-st.js';
 
 const $ = (s) => document.querySelector(s);
 let SAMPLES = {}; // loaded from ./samples.json
@@ -64,6 +65,14 @@ function undo(n = 1) {
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showPane(b.dataset.pane); });
 function showPane(k) { document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.pane === k)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + k)); }
 $('#analyze-btn').addEventListener('click', generate);
+$('#export-btn').addEventListener('click', () => {
+  if (!state.spec) { generate(); }
+  const json = toSillyTavernTheme(state.spec);
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `atelier-${state.spec.genre}-${state.spec.themeName}.json`; a.click();
+  log('sys', `已导出 SillyTavern 主题「${state.spec.themeName}」— 酒馆 → User Settings → UI Theme → Import`);
+});
 $('#analyze-btn-inline').addEventListener('click', generate);
 $('#chat-form').addEventListener('submit', (e) => {
   e.preventDefault(); const t = $('#chat-in').value.trim(); if (!t) return; $('#chat-in').value = '';

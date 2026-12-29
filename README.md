@@ -27,3 +27,6 @@ src/edit.js     自然语言 → 精确 patch，带逆操作栈与 diff
 src/app.js      编辑器 ↔ 预览 ↔ 对话 的编排
 samples.json    三部示例作品（仙侠 / 赛博朋克 / 悬疑）
 ```
+
+## 导出为 SillyTavern 主题
+点「导出酒馆主题」得到 JSON，在酒馆 **User Settings → UI Theme → Import** 导入即可。`st-themes/` 内附三套示例（仙侠 / 赛博朋克 / 悬疑）。
