@@ -1,5 +1,11 @@
 # Atelier — 作品美化 Agent
 
+[![Live Demo](https://img.shields.io/badge/demo-live%20on%20GitHub%20Pages-1d4ed8)](https://okgee.github.io/atelier-beautifier/)
+[![Theme Pack](https://img.shields.io/badge/theme%20pack-10%20genres%20%2B%20HUD%20regex-c9a96e)](https://okgee.github.io/atelier-beautifier/themes.html)
+[![Harbor Tasks](https://img.shields.io/badge/Harbor%20tasks-8%20%C2%B7%20lint%200%20%C2%B7%20check%2088%2F88-16a34a)](https://github.com/okgee/atelier-beautifier/tree/main/harbor-tasks)
+
+![cyberpunk](https://raw.githubusercontent.com/okgee/atelier-beautifier/main/theme-pack/preview-jpg/cyberpunk-desktop.jpg)
+
 输入作品的 JSON 设定，分析世界观与玩法，生成一套与题材匹配的高精度交互游玩界面；再通过多轮对话**只改局部**，可逐步撤回。桌面 / 手机自适应。
 
 ## 它考三件事
