@@ -1,0 +1,87 @@
+[
+  {
+    "id": "1a2c298c63a-0",
+    "scriptName": "Atelier HUD · 青冥剑宗 · 灵力",
+    "findRegex": "/(?:^|\\|)\\s*灵力\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#7a7468;padding:3px 10px;border:1px solid rgba(60,50,40,.18);border-radius:999px;background:#e9e2d3;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#3f5d4e\">◌</span>灵力 <b style=\"color:#2b2a26;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c63a-1",
+    "scriptName": "Atelier HUD · 青冥剑宗 · 气血",
+    "findRegex": "/(?:^|\\|)\\s*气血\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#7a7468;padding:3px 10px;border:1px solid rgba(60,50,40,.18);border-radius:999px;background:#e9e2d3;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#3f5d4e\">♥</span>气血 <b style=\"color:#2b2a26;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c63a-2",
+    "scriptName": "Atelier HUD · 青冥剑宗 · 境界",
+    "findRegex": "/(?:^|\\|)\\s*境界\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#7a7468;padding:3px 10px;border:1px solid rgba(60,50,40,.18);border-radius:999px;background:#e9e2d3;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#3f5d4e\">✦</span>境界 <b style=\"color:#2b2a26;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c63a-3",
+    "scriptName": "Atelier HUD · 青冥剑宗 · 心境",
+    "findRegex": "/(?:^|\\|)\\s*心境\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#7a7468;padding:3px 10px;border:1px solid rgba(60,50,40,.18);border-radius:999px;background:#e9e2d3;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#3f5d4e\">☯</span>心境 <b style=\"color:#2b2a26;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c63a-wrap",
+    "scriptName": "Atelier HUD · 青冥剑宗 · container",
+    "findRegex": "/\\[\\s*状态|status\\s*\\|([\\s\\S]*?)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 14px;margin:10px 0;background:rgba(255,253,247,.82);border:1px solid rgba(60,50,40,.18);border-left:3px solid #b5473a;border-radius:4px;font-family:\"Noto Sans SC\", sans-serif;backdrop-filter:blur(6px)\"><span style=\"font-family:\"Noto Serif SC\", serif;font-size:11px;letter-spacing:.14em;color:#b8923f;margin-right:8px;text-transform:uppercase\">青冥剑宗</span>$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

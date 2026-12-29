@@ -5,8 +5,8 @@
     "genre": "武侠",
     "theme": "铁衣",
     "layout": "scroll",
-    "stats": "生命 / 内力 / 体力 / 羁绊",
-    "file": "themes/atelier-wuxia.json"
+    "stats": "生命:♥ 内力:◈ 体力:⚡ 羁绊:⚭",
+    "marker": "[状态|生命:…|内力:…|体力:…|羁绊:…]"
   },
   {
     "key": "fantasy",
@@ -14,8 +14,8 @@
     "genre": "奇幻",
     "theme": "炉火",
     "layout": "banner",
-    "stats": "生命 / 精神 / 状态",
-    "file": "themes/atelier-fantasy.json"
+    "stats": "生命:♥ 精神:✦ 状态:☼",
+    "marker": "[状态|生命:…|精神:…|状态:…]"
   },
   {
     "key": "romance",
@@ -23,8 +23,8 @@
     "genre": "恋爱",
     "theme": "樱讯",
     "layout": "floating",
-    "stats": "好感 / 心情 / 时间 / 地点",
-    "file": "themes/atelier-romance.json"
+    "stats": "好感:♡ 心情:☼ 时间:◷ 地点:⌖",
+    "marker": "[状态|好感:…|心情:…|时间:…|地点:…]"
   },
   {
     "key": "horror",
@@ -32,8 +32,8 @@
     "genre": "恐怖",
     "theme": "烛影",
     "layout": "lantern",
-    "stats": "线索 / 理智 / 时辰 / 信任",
-    "file": "themes/atelier-horror.json"
+    "stats": "线索:🔍 理智:◉ 时辰:◷ 信任:✧",
+    "marker": "[状态|线索:…|理智:…|时辰:…|信任:…]"
   },
   {
     "key": "historical",
@@ -41,8 +41,8 @@
     "genre": "历史",
     "theme": "碑铭",
     "layout": "plaque",
-    "stats": "生命 / 精神 / 状态",
-    "file": "themes/atelier-historical.json"
+    "stats": "生命:♥ 精神:✦ 状态:☼",
+    "marker": "[状态|生命:…|精神:…|状态:…]"
   },
   {
     "key": "scifi",
@@ -50,8 +50,8 @@
     "genre": "科幻",
     "theme": "霜轨",
     "layout": "hud",
-    "stats": "线索 / 理智 / 时辰 / 信任",
-    "file": "themes/atelier-scifi.json"
+    "stats": "线索:🔍 理智:◉ 时辰:◷ 信任:✧",
+    "marker": "[状态|线索:…|理智:…|时辰:…|信任:…]"
   },
   {
     "key": "modern",
@@ -59,8 +59,8 @@
     "genre": "现代",
     "theme": "白噪",
     "layout": "floating",
-    "stats": "好感 / 心情 / 时间 / 地点",
-    "file": "themes/atelier-modern.json"
+    "stats": "好感:♡ 心情:☼ 时间:◷ 地点:⌖",
+    "marker": "[状态|好感:…|心情:…|时间:…|地点:…]"
   },
   {
     "key": "xianxia",
@@ -68,8 +68,8 @@
     "genre": "仙侠",
     "theme": "云岫",
     "layout": "scroll",
-    "stats": "灵力 / 气血 / 境界 / 心境",
-    "file": "themes/atelier-xianxia.json"
+    "stats": "灵力:◌ 气血:♥ 境界:✦ 心境:☯",
+    "marker": "[状态|灵力:…|气血:…|境界:…|心境:…]"
   },
   {
     "key": "cyberpunk",
@@ -77,8 +77,8 @@
     "genre": "赛博朋克",
     "theme": "霓虹雨",
     "layout": "hud-edges",
-    "stats": "生命 / 精神 / 状态",
-    "file": "themes/atelier-cyberpunk.json"
+    "stats": "生命:♥ 精神:✦ 状态:☼",
+    "marker": "[状态|生命:…|精神:…|状态:…]"
   },
   {
     "key": "noir",
@@ -86,7 +86,7 @@
     "genre": "悬疑",
     "theme": "雾港",
     "layout": "noir",
-    "stats": "线索 / 理智 / 时辰 / 信任",
-    "file": "themes/atelier-noir.json"
+    "stats": "线索:🔍 理智:◉ 时辰:◷ 信任:✧",
+    "marker": "[状态|线索:…|理智:…|时辰:…|信任:…]"
   }
 ]

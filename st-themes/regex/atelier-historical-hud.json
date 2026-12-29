@@ -1,0 +1,70 @@
+[
+  {
+    "id": "1a2c297ea1f-wrap",
+    "scriptName": "Atelier HUD · 长安异闻录 · wrapper",
+    "findRegex": "/\\[\\s*status\\s*\\|([^\\]]*)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 14px;margin:8px 0;background:rgba(250,248,243,.88);border:1px solid rgba(50,40,30,.2);border-left:3px solid #5c2a2a;border-radius:6px;font-family:\"Noto Sans SC\", sans-serif\">$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ea1f-0",
+    "scriptName": "Atelier HUD · 长安异闻录 · 生命",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?生命\\s*[:：]\\s*([^|\\]]+)/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6c655b;padding:2px 10px;border:1px solid rgba(50,40,30,.2);border-radius:999px;background:#ddd5c5;margin:2px 4px 2px 0\"><span style=\"color:#2b3d4f\">♥</span>生命 <b style=\"color:#1e1c19;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ea1f-1",
+    "scriptName": "Atelier HUD · 长安异闻录 · 精神",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?精神\\s*[:：]\\s*([^|\\]]+)/",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6c655b;padding:2px 10px;border:1px solid rgba(50,40,30,.2);border-radius:999px;background:#ddd5c5;margin:2px 4px 2px 0\"><span style=\"color:#2b3d4f\">✦</span>精神 <b style=\"color:#1e1c19;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ea1f-2",
+    "scriptName": "Atelier HUD · 长安异闻录 · 状态",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?状态\\s*[:：]\\s*([^|\\]]+)/",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6c655b;padding:2px 10px;border:1px solid rgba(50,40,30,.2);border-radius:999px;background:#ddd5c5;margin:2px 4px 2px 0\"><span style=\"color:#2b3d4f\">☼</span>状态 <b style=\"color:#1e1c19;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

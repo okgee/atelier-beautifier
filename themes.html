@@ -27,7 +27,7 @@ h1{font:900 clamp(28px,4vw,44px)/1.15 "Noto Serif SC",serif;margin:0 0 8px;lette
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="wrap">
 <h1>Atelier 酒馆主题包 · 第一辑</h1>
-<p class="sub">10 套可直接导入 SillyTavern 的 UI 主题。每套的配色、字体、版式、状态栏样式都从题材推导——仙侠是卷轴，赛博是霓虹边栏，恐怖是灯笼单栏。不是换皮。</p>
+<p class="sub">10 套可直接导入 SillyTavern 的 <b>UI 主题 + 状态栏 HUD 正则</b>。每套的配色、字体、版式、状态栏样式都从题材推导——仙侠是卷轴，赛博是霓虹边栏，恐怖是灯笼单栏。不是换皮。</p>
 <div class="cta">
   <a class="btn primary" href="https://github.com/okgee/atelier-beautifier/raw/main/theme-pack/atelier-st-themes-vol1.zip">⤓ 下载全部 10 套（zip）</a>
   <a class="btn" href="https://okgee.github.io/atelier-beautifier/">⟡ 用 Atelier 给自己的角色卡生成主题</a>
@@ -38,6 +38,7 @@ h1{font:900 clamp(28px,4vw,44px)/1.15 "Noto Serif SC",serif;margin:0 0 8px;lette
   <ol>
     <li>酒馆 → <b>User Settings</b>（人像图标）→ <b>UI Theme</b> → <b>Import a theme file</b></li>
     <li>选 <code>themes/atelier-&lt;题材&gt;.json</code>，刷新页面（Ctrl+F5）</li>
+    <li><b>状态栏 HUD</b>：Extensions → Regex → Import → 选 <code>hud/atelier-&lt;题材&gt;-hud.json</code>；在角色卡后置指令里加一句「每次回复末尾单独一行输出 <code>[状态|灵力:…|气血:…]</code>」</li>
     <li>建议在 User Settings 里<b>关闭 No Blur Effect</b>，保留毛玻璃</li>
     <li>状态栏样式作用于正则生成的 <code>&lt;status&gt;</code> 块（<code>.status-bar</code>）</li>
   </ol>
@@ -63,6 +64,6 @@ const base='https://raw.githubusercontent.com/okgee/atelier-beautifier/main/them
 document.getElementById('grid').innerHTML=T.map(([k,title,genre,theme,desc])=>`
 <div class="card"><img src="${base}preview-jpg/${k}-desktop.jpg" alt="${title}" loading="lazy">
 <div class="body"><h3>${title}<small>${theme}</small></h3><p>${genre} · ${desc}</p>
-<a class="dl" href="${base}themes/atelier-${k}.json" download>⤓ 主题 JSON</a><a class="dl" href="${base}preview/${k}.html" target="_blank">预览 ↗</a></div></div>`).join('');
+<a class="dl" href="${base}themes/atelier-${k}.json" download>⤓ 主题</a><a class="dl" href="${base}hud/atelier-${k}-hud.json" download>⤓ 状态栏正则</a><a class="dl" href="${base}preview/${k}.html" target="_blank">预览 ↗</a></div></div>`).join('');
 function dl(e){e.preventDefault();const a=document.createElement('a');a.href='https://github.com/okgee/atelier-beautifier/raw/main/theme-pack/README.md';return true}
 </script></body></html>

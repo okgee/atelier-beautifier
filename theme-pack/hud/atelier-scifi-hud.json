@@ -1,0 +1,87 @@
+[
+  {
+    "id": "1a2c298c62d-0",
+    "scriptName": "Atelier HUD · 远航者 · 线索",
+    "findRegex": "/(?:^|\\|)\\s*线索\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#7e94a8;padding:3px 10px;border:1px solid rgba(120,170,220,.22);border-radius:999px;background:#0f1620;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#8f7bff\">🔍</span>线索 <b style=\"color:#d9e6f2;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c62d-1",
+    "scriptName": "Atelier HUD · 远航者 · 理智",
+    "findRegex": "/(?:^|\\|)\\s*理智\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#7e94a8;padding:3px 10px;border:1px solid rgba(120,170,220,.22);border-radius:999px;background:#0f1620;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#8f7bff\">◉</span>理智 <b style=\"color:#d9e6f2;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c62d-2",
+    "scriptName": "Atelier HUD · 远航者 · 时辰",
+    "findRegex": "/(?:^|\\|)\\s*时辰\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#7e94a8;padding:3px 10px;border:1px solid rgba(120,170,220,.22);border-radius:999px;background:#0f1620;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#8f7bff\">◷</span>时辰 <b style=\"color:#d9e6f2;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c62d-3",
+    "scriptName": "Atelier HUD · 远航者 · 信任",
+    "findRegex": "/(?:^|\\|)\\s*信任\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#7e94a8;padding:3px 10px;border:1px solid rgba(120,170,220,.22);border-radius:999px;background:#0f1620;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#8f7bff\">✧</span>信任 <b style=\"color:#d9e6f2;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c62d-wrap",
+    "scriptName": "Atelier HUD · 远航者 · container",
+    "findRegex": "/\\[\\s*状态|status\\s*\\|([\\s\\S]*?)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 14px;margin:10px 0;background:rgba(14,22,32,.78);border:1px solid rgba(120,170,220,.22);border-left:3px solid #58c6ff;border-radius:2px;font-family:\"Noto Sans SC\", system-ui, sans-serif;backdrop-filter:blur(6px)\"><span style=\"font-family:\"JetBrains Mono\", monospace;font-size:11px;letter-spacing:.14em;color:#d6e6f5;margin-right:8px;text-transform:uppercase\">远航者</span>$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

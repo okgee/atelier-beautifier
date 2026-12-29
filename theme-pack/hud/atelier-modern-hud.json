@@ -1,0 +1,87 @@
+[
+  {
+    "id": "1a2c298c634-0",
+    "scriptName": "Atelier HUD · 深夜便利店 · 好感",
+    "findRegex": "/(?:^|\\|)\\s*好感\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#6e7682;padding:3px 10px;border:1px solid rgba(30,40,60,.12);border-radius:999px;background:#eceff2;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#1fb28c\">♡</span>好感 <b style=\"color:#1c1f24;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c634-1",
+    "scriptName": "Atelier HUD · 深夜便利店 · 心情",
+    "findRegex": "/(?:^|\\|)\\s*心情\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#6e7682;padding:3px 10px;border:1px solid rgba(30,40,60,.12);border-radius:999px;background:#eceff2;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#1fb28c\">☼</span>心情 <b style=\"color:#1c1f24;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c634-2",
+    "scriptName": "Atelier HUD · 深夜便利店 · 时间",
+    "findRegex": "/(?:^|\\|)\\s*时间\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#6e7682;padding:3px 10px;border:1px solid rgba(30,40,60,.12);border-radius:999px;background:#eceff2;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#1fb28c\">◷</span>时间 <b style=\"color:#1c1f24;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c634-3",
+    "scriptName": "Atelier HUD · 深夜便利店 · 地点",
+    "findRegex": "/(?:^|\\|)\\s*地点\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#6e7682;padding:3px 10px;border:1px solid rgba(30,40,60,.12);border-radius:999px;background:#eceff2;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#1fb28c\">⌖</span>地点 <b style=\"color:#1c1f24;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c634-wrap",
+    "scriptName": "Atelier HUD · 深夜便利店 · container",
+    "findRegex": "/\\[\\s*状态|status\\s*\\|([\\s\\S]*?)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 14px;margin:10px 0;background:rgba(255,255,255,.9);border:1px solid rgba(30,40,60,.12);border-left:3px solid #2f6df6;border-radius:18px;font-family:\"Noto Sans SC\", system-ui, sans-serif;backdrop-filter:blur(6px)\"><span style=\"font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:11px;letter-spacing:.14em;color:#8a94a6;margin-right:8px;text-transform:uppercase\">深夜便利店</span>$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

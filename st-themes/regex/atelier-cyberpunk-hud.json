@@ -1,0 +1,70 @@
+[
+  {
+    "id": "1a2c297ec66-wrap",
+    "scriptName": "Atelier HUD · 霓虹雨 · wrapper",
+    "findRegex": "/\\[\\s*status\\s*\\|([^\\]]*)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:10px 14px;margin:8px 0;background:rgba(24,12,40,.72);border:1px solid rgba(255,47,160,.28);border-left:3px solid #ff2fa0;border-radius:0px;font-family:\"Noto Sans SC\", system-ui, sans-serif\">$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ec66-0",
+    "scriptName": "Atelier HUD · 霓虹雨 · 生命",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?生命\\s*[:：]\\s*([^|\\]]+)/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#9d8fb8;padding:2px 10px;border:1px solid rgba(255,47,160,.28);border-radius:999px;background:#140a22;margin:2px 4px 2px 0\"><span style=\"color:#27e6ff\">♥</span>生命 <b style=\"color:#f1e9ff;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ec66-1",
+    "scriptName": "Atelier HUD · 霓虹雨 · 精神",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?精神\\s*[:：]\\s*([^|\\]]+)/",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#9d8fb8;padding:2px 10px;border:1px solid rgba(255,47,160,.28);border-radius:999px;background:#140a22;margin:2px 4px 2px 0\"><span style=\"color:#27e6ff\">✦</span>精神 <b style=\"color:#f1e9ff;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c297ec66-2",
+    "scriptName": "Atelier HUD · 霓虹雨 · 状态",
+    "findRegex": "/\\[\\s*status\\s*\\|[^\\]]*?状态\\s*[:：]\\s*([^|\\]]+)/",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", system-ui, sans-serif;font-size:12px;color:#9d8fb8;padding:2px 10px;border:1px solid rgba(255,47,160,.28);border-radius:999px;background:#140a22;margin:2px 4px 2px 0\"><span style=\"color:#27e6ff\">☼</span>状态 <b style=\"color:#f1e9ff;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]

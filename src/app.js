@@ -3,7 +3,7 @@
 import { analyze } from './design.js';
 import { render } from './render.js';
 import { compileEdit, applyEdit, diffSpecs } from './edit.js';
-import { toSillyTavernTheme } from './export-st.js';
+import { toSillyTavernTheme, toSillyTavernRegex } from './export-st.js';
 
 const $ = (s) => document.querySelector(s);
 let SAMPLES = {}; // loaded from ./samples.json
@@ -65,6 +65,13 @@ function undo(n = 1) {
 $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showPane(b.dataset.pane); });
 function showPane(k) { document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.pane === k)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + k)); }
 $('#analyze-btn').addEventListener('click', generate);
+$('#export-hud-btn').addEventListener('click', () => {
+  if (!state.spec) { generate(); }
+  const json = toSillyTavernRegex(state.spec);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+  a.download = `atelier-${state.spec.genre}-hud.json`; a.click();
+  log('sys', `已导出状态栏正则「${state.spec.themeName}」— 酒馆 → Extensions → Regex → Import；让模型每轮输出 [状态|${state.spec.stats.map(s => s.label + ':…').join('|')}]`);
+});
 $('#export-btn').addEventListener('click', () => {
   if (!state.spec) { generate(); }
   const json = toSillyTavernTheme(state.spec);

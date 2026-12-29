@@ -92,3 +92,32 @@ ${spec.layout === 'scroll' ? `
 ${grain}${vig}
 /* Atelier — theme ends */`;
 }
+
+
+// ---- Regex HUD exporter -------------------------------------------------------------
+// SillyTavern regex scripts (Extensions → Regex → Import) replace a plain-text marker in AI output
+// with HTML at display time only (markdownOnly=true), so the model keeps emitting one short line.
+// Design: N field scripts run first and turn "label:value" into styled <span>s; the wrapper runs last
+// and turns "[status| … ]" into the flex container. Field scripts never touch the brackets, so the
+// wrapper's inner capture still sees the already-styled spans. Scripts are listed in run order.
+export function toSillyTavernRegex(spec, { marker } = {}) {
+  marker = marker || '状态|status';   // accept zh or en marker
+  const p = spec.palette, f = spec.fonts, r = spec.radius;
+  const base = Date.now().toString(16);
+  const fieldScript = (s, idx) => ({
+    id: `${base}-${idx}`,
+    scriptName: `Atelier HUD · ${spec.title} · ${s.label}`,
+    // match  label:value  (value runs until | or ]) — brackets untouched
+    findRegex: `/(?:^|\\|)\\s*${s.label}\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g`,
+    replaceString: `<span style="display:inline-flex;align-items:center;gap:6px;font-family:${f.ui};font-size:12px;color:${p.muted};padding:3px 10px;border:1px solid ${p.line};border-radius:999px;background:${p.bg2};margin:2px 4px 2px 0;white-space:nowrap"><span style="color:${p.accent2}">${esc(s.icon)}</span>${esc(s.label)} <b style="color:${p.ink};font-family:${f.mono};font-weight:600">$1</b></span>`,
+    trimStrings: [], placement: [2], disabled: false, markdownOnly: true, promptOnly: false, runOnEdit: true, substituteRegex: 0, minDepth: null, maxDepth: null,
+  });
+  const wrapper = {
+    id: `${base}-wrap`,
+    scriptName: `Atelier HUD · ${spec.title} · container`,
+    findRegex: `/\\[\\s*${marker}\\s*\\|([\\s\\S]*?)\\]/g`,
+    replaceString: `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 14px;margin:10px 0;background:${p.panel};border:1px solid ${p.line};border-left:3px solid ${p.accent};border-radius:${r}px;font-family:${f.ui};backdrop-filter:blur(6px)"><span style="font-family:${f.display};font-size:11px;letter-spacing:.14em;color:${p.gold};margin-right:8px;text-transform:uppercase">${esc(spec.title)}</span>$1</div>`,
+    trimStrings: [], placement: [2], disabled: false, markdownOnly: true, promptOnly: false, runOnEdit: true, substituteRegex: 0, minDepth: null, maxDepth: null,
+  };
+  return JSON.stringify([...(spec.stats || []).map(fieldScript), wrapper], null, 2);
+}

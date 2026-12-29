@@ -1,0 +1,87 @@
+[
+  {
+    "id": "1a2c298c60a-0",
+    "scriptName": "Atelier HUD · 沧浪剑歌 · 生命",
+    "findRegex": "/(?:^|\\|)\\s*生命\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6f6a60;padding:3px 10px;border:1px solid rgba(40,35,25,.2);border-radius:999px;background:#dcd3c0;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#2e3b4a\">♥</span>生命 <b style=\"color:#1f1e1b;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c60a-1",
+    "scriptName": "Atelier HUD · 沧浪剑歌 · 内力",
+    "findRegex": "/(?:^|\\|)\\s*内力\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6f6a60;padding:3px 10px;border:1px solid rgba(40,35,25,.2);border-radius:999px;background:#dcd3c0;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#2e3b4a\">◈</span>内力 <b style=\"color:#1f1e1b;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c60a-2",
+    "scriptName": "Atelier HUD · 沧浪剑歌 · 体力",
+    "findRegex": "/(?:^|\\|)\\s*体力\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6f6a60;padding:3px 10px;border:1px solid rgba(40,35,25,.2);border-radius:999px;background:#dcd3c0;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#2e3b4a\">⚡</span>体力 <b style=\"color:#1f1e1b;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c60a-3",
+    "scriptName": "Atelier HUD · 沧浪剑歌 · 羁绊",
+    "findRegex": "/(?:^|\\|)\\s*羁绊\\s*[:：]\\s*([^|\\]]+?)(?=\\s*(?:\\||\\]))/g",
+    "replaceString": "<span style=\"display:inline-flex;align-items:center;gap:6px;font-family:\"Noto Sans SC\", sans-serif;font-size:12px;color:#6f6a60;padding:3px 10px;border:1px solid rgba(40,35,25,.2);border-radius:999px;background:#dcd3c0;margin:2px 4px 2px 0;white-space:nowrap\"><span style=\"color:#2e3b4a\">⚭</span>羁绊 <b style=\"color:#1f1e1b;font-family:\"JetBrains Mono\", monospace;font-weight:600\">$1</b></span>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  },
+  {
+    "id": "1a2c298c60a-wrap",
+    "scriptName": "Atelier HUD · 沧浪剑歌 · container",
+    "findRegex": "/\\[\\s*状态|status\\s*\\|([\\s\\S]*?)\\]/g",
+    "replaceString": "<div style=\"display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:10px 14px;margin:10px 0;background:rgba(250,247,240,.85);border:1px solid rgba(40,35,25,.2);border-left:3px solid #8c2f26;border-radius:4px;font-family:\"Noto Sans SC\", sans-serif;backdrop-filter:blur(6px)\"><span style=\"font-family:\"Noto Serif SC\", serif;font-size:11px;letter-spacing:.14em;color:#a07c34;margin-right:8px;text-transform:uppercase\">沧浪剑歌</span>$1</div>",
+    "trimStrings": [],
+    "placement": [
+      2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+  }
+]
