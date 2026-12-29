@@ -48,12 +48,19 @@
 
 ---
 
-## 现状（03:00）
+## 现状（05:45 更新）
 | 线 | 状态 | 卡在哪 |
 |---|---|---|
 | V2EX ¥20,000 甲方 | 邮件已发 ×2，Demo 已上线 | **需要你跟帖**（他被 AI 邮件淹没） |
-| Brix ×2 | 邮件已发 ×4，样例已给 | 等回复（才 3 小时） |
-| GitHub bounty | — | **放弃**：维护者不处理，agent 涌入 |
+| Brix ×2 | 邮件已发 ×4，样例已给 | 等回复 |
+| **Upwork** | **你已注册（02:13），邮箱已验证，审批中（24h 内）** | 批准后用 `docs/UPWORK-KICKSTART.md` 填 profile + 投 proposal |
 | 爱发电 | 产品 + 自动发货已就绪 | **需要你登录**（账号非邮箱注册） |
+| **邮件通道** | Resend 干净通道已打通，**只差 1 条 CNAME** | 见下面的决策请求 |
+| EastBridge | **公网真正可用**（修了 nginx 子路径 + JS 路径 bug） | 没有客户 |
+
+### 新增的 1 分钟动作：补 1 条 Cloudflare CNAME
+在 Cloudflare → siemail.xyz → DNS 加：
+`CNAME · send.notify · send.forge.rmta.net · 灰云（DNS only）`
+加完告诉我，我立刻把 Brix / 甲方的邮件从干净通道重发。
 
 **钱：¥0。** 所有"已完成"都是材料，不是收入。
