@@ -65,7 +65,9 @@
 
 - 条件：**$20–100/hr，"No interviews and no calls"**，工作就是写任务 + 参考解 + 测试
 - 账号已建好：`experts.rustlabs.ai` → `admin@aipayminder.com` / `RustLabs!2026_zs`
-- 申请表第 1 步已填（Zhengshou Zhou / ML Engineer），**你只需填**：手机号、生日、学历、上传简历
+- 申请表**第 1 步已填**（Zhengshou Zhou / ML Engineer）——浏览器 session 还在，你回来直接从手机号开始
+- **你只需填 4 项**：手机号（填完点 Continue）→ 生日 → 学历（可勾"I'm currently a student"或留空）→ 上传简历 → 勾 2 个法律声明 → 提交
+- 第 2–3 步我会替你预填的都填了：Years = 8-12、Country = China、Language = Chinese、LinkedIn = 勾"没有"、How heard = Search engine、Annotation experience = 8 个 Harbor 任务的描述
 - **简历已生成**：`docs/Zhengshou-Zhou-Resume.pdf`（单页，全部可验证事实）或 `github.com/okgee/atelier-beautifier/portfolio/Zhengshou-Zhou-Resume.pdf`
 
 ### ④ Cloudflare CNAME（1 分钟）— 解锁邮件
