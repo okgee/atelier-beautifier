@@ -37,7 +37,8 @@ const INTENTS = [
   // ---- stats ----
   { re: /(把|将)?\s*([\u4e00-\u9fa5]{1,4})\s*(条|值|数值|状态)?\s*(改成|设为|调到|改为|变成)\s*(\d{1,3})/, build: (s, m) => statPatch(s, m[2], m[5]) },
   { re: /(血量|生命|hp)\s*(满|加满|回满)/i, build: (s) => statPatch(s, '生命', 100) },
-  { re: /(增加|加|添加)\s*(一|1)?\s*(个|条)?\s*([\u4e00-\u9fa5]{1,4})\s*(条|状态栏|数值|值)?/, build: (s, m) => addStat(s, m[4]) },
+  { re: /(增加|加|添加)\s*(一|1)?\s*(个|条)?\s*([\u4e00-\u9fa5]{1,4})\s*(条|状态栏|数值|值|状态)/, build: (s, m) => addStat(s, m[4]) },
+  { re: /(增加|加|添加)\s*(一|1)?\s*(个|条)?\s*(状态|数值|属性)\s*[:：]?\s*["「]?([\u4e00-\u9fa5]{1,4})["」]?/, build: (s, m) => addStat(s, m[5]) },
   { re: /(删掉|删除|去掉|移除)\s*([\u4e00-\u9fa5]{1,4})\s*(条|状态栏|数值)?/, build: (s, m) => removeStat(s, m[2]) },
   // ---- content ----
   { re: /标题[^。]*?(改成|换成|设为|改为)\s*["「]?(.+?)["」]?\s*(?:$|。|,|，)/, build: (s, m) => ({ patch: { title: m[2].trim() }, why: `标题文案 → 「${m[2].trim()}」` }) },
@@ -63,7 +64,10 @@ function statPatch(s, label, val) {
 }
 function addStat(s, label) {
   if (!label) return null;
-  const key = 's' + Date.now().toString(36);
+  // Deterministic key derived from the label (no Date.now: same instruction → same key, idempotent).
+  const base = 'c' + [...label].map((ch) => ch.codePointAt(0).toString(36)).join('').slice(0, 8);
+  let key = base; let n = 2;
+  while ((s.stats || []).some((x) => x.key === key)) key = base + n++;
   const stats = [...s.stats, { key, label, icon: '◆', color: 'accent2', max: 100 }];
   return { patch: { stats, [`statsValue.${key}`]: 60 }, why: `新增状态「${label}」` };
 }
