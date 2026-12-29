@@ -12,7 +12,11 @@
 
 每个任务目录：`task.toml` · `instruction.md` · `environment/Dockerfile` · `solution/solve.sh` · `tests/test.sh`。Python 3.12 标准库即可完成，无网络依赖。
 
-**验证**：Docker 29 实测——构建 `environment/Dockerfile` → 容器内执行 `solution/solve.sh` 后跑 `tests/test.sh`（Oracle），以及跳过 solve 直接 test（NOP）。5 组均 Oracle 1.0 / NOP 0。
+**验证**（Harbor CLI v0.32.0 + Docker 29 实测）：
+- `harbor lint <task>` → **5/5 零告警**（含 `verifier.environment_mode = "separate"`，无 shared-verifier 警告）
+- Oracle：构建 `environment/Dockerfile` → 容器内执行 `solution/solve.sh` 后跑 `tests/test.sh` → **reward 1.0 ×5**
+- NOP：跳过 solve 直接 test → **reward 0 ×5**
+- `harbor check` 需要 LLM 凭据（质量 rubric），未跑；可按贵方 endpoint 补。
 
 **部分分**：`test.sh` 按 PASS 项 / 总项写 reward（0–1）。
 
