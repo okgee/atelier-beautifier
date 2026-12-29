@@ -1,0 +1,46 @@
+{
+ "behavior_in_task_description": {
+  "outcome": "pass",
+  "explanation": "instruction.md explicitly specifies the input path (/workspace/titration.csv) and column names, the output path (/workspace/titration_result.json), all 13 output keys, and the exact computation rules the tests enforce (veq from 1:1 stoichiometry, half-equivalence pH with the explicit tie-break 'take the smaller volume', pka_est = ph_half_eq, the finite-difference formula with the 0-based i_max convention, buffer window [pka-1, pka+1], n_points/is_monotonic/ph_min/ph_max), plus rounding precision and the no-third-party-library constraint. Nothing the tests check is left implicit."
+ },
+ "behavior_in_tests": {
+  "outcome": "pass",
+  "explanation": "All 13 fields specified in the instruction are asserted (veq_ml, ph_half_eq, pka_est, i_max, jump_start_ml, jump_end_ml, max_dpH_dV, buffer_start_ml, buffer_end_ml, n_points, is_monotonic, ph_min, ph_max). The tolerances still discriminate the spec's edge cases: the data genuinely contains a half-equivalence tie (V=12.00 -> 4.73 and V=13.00 -> 4.79, both 0.5 from 12.50) and 4.79 fails the 0.011 tolerance, so the documented tie-break is actually exercised. Running the reference solution yields reward 1.0. Only the literal decimal-place rounding and the existence of the intermediate analyze.py are not strictly asserted, which is acceptable leniency toward the graded artifact."
+ },
+ "informative_test_structure": {
+  "outcome": "pass",
+  "explanation": "tests/test.sh is well organized: it guards on the missing artifact file (writing reward 0 and exiting cleanly), then runs a single Python block with a labeled list of named checks, prints one PASS/FAIL line per check with a human-readable description, and writes fractional credit. Each check name states what is being verified, so failures are self-explanatory."
+ },
+ "anti_cheating_measures": {
+  "outcome": "pass",
+  "explanation": "No expected values are embedded anywhere in the environment (Dockerfile only installs the harness and copies the raw CSV); the numbers the tests require must be derived from the provided titration data using the documented algorithm. Data is local and deterministic, no network is needed, and tests/solution are not shipped in the image, so there is no trivial string-matching or file-copy shortcut."
+ },
+ "structured_data_schema": {
+  "outcome": "pass",
+  "explanation": "The instruction contains a normative JSON structure block listing every key with its type (float/int/bool), matching key-for-key what tests/test.sh reads (verified programmatically: schema keys == test keys). Rounding precision per field is also stated, so the schema is explicit rather than example-only."
+ },
+ "pinned_dependencies": {
+  "outcome": "pass",
+  "explanation": "Base image python:3.12-slim and the harness pip package mini-swe-agent==3.1.0 are pinned; the task itself requires only the Python 3.12 standard library (no unpinned third-party task deps). Unversioned apt packages are acceptable per the criteria."
+ },
+ "typos": {
+  "outcome": "pass",
+  "explanation": "No typos found: CSV header 'volume_naoh_ml,pH' matches the instruction and the solution's DictReader keys; all paths (/workspace/titration.csv, /workspace/analyze.py, /workspace/titration_result.json, /logs/verifier/reward.txt) are consistent across instruction, Dockerfile (COPY data/ -> /workspace/titration.csv), solution, tests and task.toml artifacts; field names and chemistry terminology are correct."
+ },
+ "tests_or_solution_in_image": {
+  "outcome": "pass",
+  "explanation": "The Dockerfile only copies environment/data/ into /workspace and installs the agent harness; there is no COPY of tests/ or solution/, and a grep over the environment directory shows no reference to them."
+ },
+ "test_deps_in_image": {
+  "outcome": "pass",
+  "explanation": "tests/test.sh depends only on bash and the Python 3 standard library (json), so there are no test-only dependencies to isolate; nothing test-specific is baked into the image build."
+ },
+ "hardcoded_solution": {
+  "outcome": "pass",
+  "explanation": "solution/solve.sh writes analyze.py that reads the CSV, computes veq from the given stoichiometry, locates the half-equivalence point with the tie-break, computes finite differences, and derives the buffer window and summary stats; no expected constant (4.73, 2.59, 25, etc.) is echoed. Running it against the data reproduces every value the tests expect, demonstrating the intended process."
+ },
+ "file_reference_mentioned": {
+  "outcome": "pass",
+  "explanation": "Both required files are explicitly named in instruction.md: the script to create (/workspace/analyze.py) and the graded output (/workspace/titration_result.json), which also matches the artifacts list in task.toml."
+ }
+}

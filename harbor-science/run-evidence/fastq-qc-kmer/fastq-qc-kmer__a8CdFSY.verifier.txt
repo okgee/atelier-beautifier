@@ -1,0 +1,12 @@
+  PASS n_reads
+  PASS read_length=50
+  PASS mean_quality
+  PASS median_quality
+  PASS gc_content
+  PASS n_rate
+  PASS n_pass_q20
+  PASS pct_pass_q20
+  PASS top_kmers len 5
+  PASS top_kmer[0] is CCG
+  PASS top_kmers sorted
+  PASS n_duplicate

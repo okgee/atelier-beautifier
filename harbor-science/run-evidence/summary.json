@@ -1,0 +1,83 @@
+[
+ {
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__NMnN7f2",
+  "reward": 1.0,
+  "n_input_tokens": 38593,
+  "n_output_tokens": 4394,
+  "started": "2026-12-29T19:32:08.889111Z",
+  "finished": "2026-12-29T19:34:09.886278Z"
+ },
+ {
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__UZ7JYq8",
+  "reward": 1.0,
+  "n_input_tokens": 27692,
+  "n_output_tokens": 3780,
+  "started": "2026-12-29T19:30:52.734090Z",
+  "finished": "2026-12-29T19:32:08.866810Z"
+ },
+ {
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__a8CdFSY",
+  "reward": 1.0,
+  "n_input_tokens": 16918,
+  "n_output_tokens": 2933,
+  "started": "2026-12-29T19:29:13.977592Z",
+  "finished": "2026-12-29T19:30:52.608044Z"
+ },
+ {
+  "task": "freefall-fit",
+  "trial": "freefall-fit__22hjLNY",
+  "reward": 1.0,
+  "n_input_tokens": 14090,
+  "n_output_tokens": 2230,
+  "started": "2026-12-29T19:29:14.015584Z",
+  "finished": "2026-12-29T19:30:56.181698Z"
+ },
+ {
+  "task": "freefall-fit",
+  "trial": "freefall-fit__2JRmQtb",
+  "reward": 1.0,
+  "n_input_tokens": 20759,
+  "n_output_tokens": 2578,
+  "started": "2026-12-29T19:30:56.203268Z",
+  "finished": "2026-12-29T19:32:55.643158Z"
+ },
+ {
+  "task": "freefall-fit",
+  "trial": "freefall-fit__iJirvpZ",
+  "reward": 1.0,
+  "n_input_tokens": 37273,
+  "n_output_tokens": 3443,
+  "started": "2026-12-29T19:32:55.667259Z",
+  "finished": "2026-12-29T19:34:40.937433Z"
+ },
+ {
+  "task": "titration-curve",
+  "trial": "titration-curve__HuSrBh8",
+  "reward": 1.0,
+  "n_input_tokens": 18797,
+  "n_output_tokens": 3723,
+  "started": "2026-12-29T19:31:46.648485Z",
+  "finished": "2026-12-29T19:33:36.291700Z"
+ },
+ {
+  "task": "titration-curve",
+  "trial": "titration-curve__Q39PPag",
+  "reward": 1.0,
+  "n_input_tokens": 19669,
+  "n_output_tokens": 3448,
+  "started": "2026-12-29T19:33:36.311394Z",
+  "finished": "2026-12-29T19:35:17.547716Z"
+ },
+ {
+  "task": "titration-curve",
+  "trial": "titration-curve__wD8qaSV",
+  "reward": 1.0,
+  "n_input_tokens": 82121,
+  "n_output_tokens": 7177,
+  "started": "2026-12-29T19:29:14.031064Z",
+  "finished": "2026-12-29T19:31:46.622848Z"
+ }
+]

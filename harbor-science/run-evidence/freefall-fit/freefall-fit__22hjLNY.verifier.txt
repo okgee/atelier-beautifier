@@ -1,0 +1,12 @@
+  PASS g_fit
+  PASS rss
+  PASS rmse
+  PASS se_g
+  PASS g_lo
+  PASS g_hi
+  PASS r_squared
+  PASS g_std
+  PASS pct_error
+  PASS within_2sigma
+  PASS outliers
+  PASS ci ordering

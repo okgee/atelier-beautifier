@@ -1,0 +1,46 @@
+{
+ "behavior_in_task_description": {
+  "outcome": "pass",
+  "explanation": "instruction.md names the input (/workspace/reads.fastq), the script to write (/workspace/qc.py) and the output (/workspace/qc_report.json), and defines every field the tests assert: n_reads, read_length (int|null), mean_quality, median_quality, gc_content, n_rate, n_pass_q20, pct_pass_q20, top_kmers (5 items, count desc / kmer asc, skip N-containing) and n_duplicate, including Phred+33 offset, rounding precision and the Q20 >= 20.0 rule. I re-derived every expected value from the FASTQ and they match the tests exactly."
+ },
+ "behavior_in_tests": {
+  "outcome": "pass",
+  "explanation": "test.sh asserts all 10 documented output fields against ground truth computed from the provided data; running solve.sh then test.sh yields 12/12 PASS and reward 1.0. The lexicographic k-mer tie-break rule is implicitly verified (CCG and GGA both have 168, top[0]=='CCG'). Only the 'read_length == null when lengths differ' branch is never exercised, but it cannot be triggered by the fixed uniform-length input (all 246 reads are 50 bp); the process requirements (write qc.py, stdlib-only) are not directly tested either. Core behavior is covered."
+ },
+ "informative_test_structure": {
+  "outcome": "pass",
+  "explanation": "test.sh is short and readable: it guards on the missing artifact, then builds a labeled list of named checks (n_reads, read_length=50, gc_content, top_kmer[0] is CCG, ...), prints a PASS/FAIL line per check and writes the fractional reward to /logs/verifier/reward.txt. Tolerances (0.011 for 2-dp values, 0.002/0.001 for 4-dp values) are sensible."
+ },
+ "anti_cheating_measures": {
+  "outcome": "pass",
+  "explanation": "The image copies only data/reads.fastq into /workspace; tests and solution are not baked in, and no expected values appear anywhere in the environment. The task runs without network, the agent sees no tests/solution, and answers cannot be obtained by string matching - every metric must actually be computed from the FASTQ."
+ },
+ "structured_data_schema": {
+  "outcome": "pass",
+  "explanation": "The instruction gives a normative schema block with explicit types ({\"n_reads\": int, \"read_length\": int|null, ...}) plus per-field semantics, rounding (2 vs 4 decimals), the top_kmers element format [[str,int]x5] and its ordering rule, and the percentage range 0-100. Not merely examples."
+ },
+ "pinned_dependencies": {
+  "outcome": "pass",
+  "explanation": "Base image python:3.12-slim matches the instruction's 'Python 3.12 stdlib only, no third-party libraries' requirement, so the solution has no package dependencies at all; the only pip install (mini-swe-agent==3.1.0) is exactly pinned and is harness, not a task dep. Unpinned apt packages are acceptable per the guidance."
+ },
+ "typos": {
+  "outcome": "pass",
+  "explanation": "All paths are consistent across instruction.md, task.toml artifacts, the Dockerfile COPY data/ -> /workspace, solve.sh and test.sh (reads.fastq / qc.py / qc_report.json). The 'read_len' grep hits are just substrings of read_length. FASTQ records are well formed (246 records, seq/qual lengths equal, headers unique, alphabet ACGTN only). No typos found."
+ },
+ "tests_or_solution_in_image": {
+  "outcome": "pass",
+  "explanation": "The Dockerfile contains a single COPY data/ /workspace/ instruction; no tests/ or solution/ directory is copied into the runtime image."
+ },
+ "test_deps_in_image": {
+  "outcome": "pass",
+  "explanation": "tests/test.sh needs only python3 and coreutils, both provided by the base image and by the task itself (qc.py is Python). No test-only dependency is installed during the image build; the apt packages installed serve the agent harness."
+ },
+ "hardcoded_solution": {
+  "outcome": "pass",
+  "explanation": "solve.sh writes a real qc.py that parses the FASTQ record by record and computes every metric (quality means, median, GC/N rates, Q20 filtering, 3-mer Counter, duplicate count) before dumping the JSON. No final answer is echoed; the only literals are the task-specified parameters (k=3, Q20=20.0, rounding precision)."
+ },
+ "file_reference_mentioned": {
+  "outcome": "pass",
+  "explanation": "The artifact the tests read, /workspace/qc_report.json, is explicitly stated in instruction.md (and in task.toml artifacts), together with the input path /workspace/reads.fastq and the required script /workspace/qc.py."
+ }
+}

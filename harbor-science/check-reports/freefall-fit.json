@@ -1,0 +1,46 @@
+{
+ "behavior_in_task_description": {
+  "outcome": "pass",
+  "explanation": "instruction.md names every input/output file (/workspace/freefall.csv, /workspace/fit.py, /workspace/fit_result.json) and specifies each quantity the verifier checks: the no-intercept least-squares fit k=sum(xy)/sum(x^2), g_fit=2k, residuals/rss/rmse, se_k/se_g, 1.96 CI bounds, no-intercept R^2, g_std=9.80665, pct_error, within_2sigma, and 0-based ascending outliers. Verified by running the reference solution: all 12 test checks correspond one-to-one to a documented instruction item, and the reference solution yields reward 1.0."
+ },
+ "behavior_in_tests": {
+  "outcome": "pass",
+  "explanation": "test.sh checks all 11 JSON keys described in the instruction plus a CI-ordering sanity check. I confirmed the checks discriminate: an implementation using n-2 instead of n-1 degrees of freedom fails on g_lo/g_hi; a string g_std, 1-based outlier indices, or missing keys all reduce the reward. Tolerances (2e-4/2e-6/2e-5/2e-3) were validated to accommodate the instructed rounding: an independent implementation that rounds intermediates differently also scores 1.0. The only untested instruction detail is the existence of fit.py itself, but the graded artifact fit_result.json and every value it must contain are fully verified."
+ },
+ "informative_test_structure": {
+  "outcome": "pass",
+  "explanation": "test.sh builds a single labeled checks list where each entry pairs a human-readable name ('g_fit', 'rss', 'outliers', 'ci ordering') with its assertion, prints PASS/FAIL per check, guards the missing-artifact case early, and writes the reward. It is short, linear and easy to maintain; the check names make each assertion self-describing."
+ },
+ "anti_cheating_measures": {
+  "outcome": "pass",
+  "explanation": "No ground-truth numbers appear anywhere in the agent-visible image or instruction; the expected values (9.8158, 0.008929, ...) live only in tests/test.sh which is run in the separate verifier environment. The dataset is small and noisy so the answer cannot be guessed, and the values must be computed from the data. The task itself is stdlib-only and needs no network, and the data file is the agent's own workspace rather than a mutable external resource. There is no trivial shortcut (grep-able answers, copied truth files, or answer-leaking calls)."
+ },
+ "structured_data_schema": {
+  "outcome": "pass",
+  "explanation": "The instruction ends with an explicit normative output block listing every JSON key, its type (float/bool/[int]), the literal constant g_std=9.80665, plus per-key rounding precision, and it fixes the 0-based ascending convention for outliers. This is a stated schema, not merely an example, and test.sh asserts exactly these keys/types."
+ },
+ "pinned_dependencies": {
+  "outcome": "pass",
+  "explanation": "The base image is pinned to python:3.12-slim and the only pip package installed is pinned exactly (mini-swe-agent==3.1.0, needed for the offline agent harness, not for the task). apt packages (curl, git, build-essential) are unpinned, which is acceptable per the criteria. The task itself depends only on the Python 3.12 standard library, so there are no unpinned task dependencies."
+ },
+ "typos": {
+  "outcome": "pass",
+  "explanation": "Checked names, paths, keys and commands end to end: t_s/y_m match the CSV header and both scripts; freefall.csv, fit.py, fit_result.json are spelled identically in instruction.md, Dockerfile, task.toml, solution and tests; JSON keys (g_fit, rss, rmse, se_g, g_lo, g_hi, r_squared, pct_error, within_2sigma, outliers) are consistent everywhere. task.toml parses cleanly and the artifact path /workspace/fit_result.json exists once the Dockerfile copies data/ into /workspace. I found no typos."
+ },
+ "tests_or_solution_in_image": {
+  "outcome": "pass",
+  "explanation": "environment/Dockerfile only copies data/ into /workspace and installs the agent harness; there is no COPY of tests/ or solution/, so neither test.sh nor solve.sh is present in the runtime image (verifier uses environment_mode = separate)."
+ },
+ "test_deps_in_image": {
+  "outcome": "pass",
+  "explanation": "tests/test.sh requires nothing beyond python3 and bash, which are already in the base image, and it declares no package installs; the verifier writes only its log/reward files. No test-only dependency is baked into the image build."
+ },
+ "hardcoded_solution": {
+  "outcome": "pass",
+  "explanation": "solution/solve.sh writes an actual program (fit.py) that reads the CSV, forms x=t^2, computes sum(x^2)/sum(xy), the residual sum of squares, standard error, CI, R^2, percent error and the outlier scan, then executes it and emits fit_result.json. All printed values are derived from the data at run time; nothing is echoed as a literal answer. Re-deriving the numbers independently reproduced the expected outputs."
+ },
+ "file_reference_mentioned": {
+  "outcome": "pass",
+  "explanation": "instruction.md explicitly states all file paths the agent must use: the input /workspace/freefall.csv, the script to write and run /workspace/fit.py, and the required output /workspace/fit_result.json. task.toml lists the same artifact path."
+ }
+}
