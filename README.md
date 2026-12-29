@@ -19,7 +19,15 @@
 ## 会做的修改
 配色（#hex / 颜色名 / 深浅色模式）· 标题字体（衬线 / 无衬线 / 等宽）· 字号 · 状态栏位置（顶 / 左 / 右 / 底）· 改数值 · 加 / 删状态栏 · 标题文案 · 主角名 · 圆角 · 颗粒 / 暗角 · 紧凑 / 宽松 · 撤回 N 步
 
-## 运行
+## CLI
+```bash
+npx atelier-beautifier ./my-character.json --out ./out
+# → out/atelier-<genre>.theme.json  (User Settings → UI Theme → Import)
+# → out/atelier-<genre>.hud.json    (Extensions → Regex → Import)
+# → out/preview.html
+```
+
+## 运行（Web UI）
 ```bash
 npx serve .        # 或任意静态服务器
 # 打开 http://localhost:3000
