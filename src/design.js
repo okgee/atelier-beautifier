@@ -92,6 +92,13 @@ function detectGameplay(work) {
   return 'default';
 }
 
+/** Deterministic 0..1 from a string + salt. Same work → same starting stats (the UI is a function of the spec). */
+function seeded(str, salt = 0) {
+  let h = 2166136261 ^ salt;
+  for (const ch of String(str || '')) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return ((h >>> 0) % 1000) / 1000;
+}
+
 export function analyze(work) {
   const genreKey = detectGenre(work);
   const genre = GENRES[genreKey] || GENRES.modern;
@@ -110,7 +117,7 @@ export function analyze(work) {
     fonts,
     layout: LAYOUTS[genre.era] || 'floating',
     stats: STAT_SCHEMES[gameplay] || STAT_SCHEMES.default,
-    statsValue: Object.fromEntries((STAT_SCHEMES[gameplay] || STAT_SCHEMES.default).map(s => [s.key, s.text ?? (s.max ? Math.round(s.max * (0.35 + Math.random() * 0.6)) : '')])),
+    statsValue: Object.fromEntries((STAT_SCHEMES[gameplay] || STAT_SCHEMES.default).map((s, i) => [s.key, s.text ?? (s.max ? Math.round(s.max * (0.35 + seeded(work.title, i) * 0.6)) : '')])),
     density: genre.weights.density,
     deco: genre.weights.deco,
     texture: { grain: genre.era !== 'modern', vignette: ['noir', 'lantern', 'hud-edges'].includes(LAYOUTS[genre.era]), noise: genreKey === 'cyberpunk' || genreKey === 'horror' },
