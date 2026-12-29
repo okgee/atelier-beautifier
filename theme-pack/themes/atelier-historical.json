@@ -1,0 +1,22 @@
+{
+  "name": "Atelier · 碑铭",
+  "main_text_color": "#1e1c19",
+  "italics_text_color": "#34211f",
+  "quote_text_color": "#3d3933",
+  "blurred_text_color": "#6c655b",
+  "shadow_color": "rgba(0,0,0,0.5)",
+  "chat_tint_color": "#ece7dc",
+  "user_mes_blur_tint_color": "#5c2a2a",
+  "bot_mes_blur_tint_color": "#ddd5c5",
+  "shadow_width": 1,
+  "font_scale": 1,
+  "blur_strength": 0,
+  "chat_width": 100,
+  "chat_display": "bubbles",
+  "avg_bg_prompt_darker": false,
+  "no_borders": false,
+  "waifu_mode": false,
+  "avatar_style": "circle",
+  "font": "\"Cinzel\", \"EB Garamond\", serif",
+  "custom_css": "/* Atelier theme \"碑铭\" — generated for \"长安异闻录\" (历史 / plaque) */\n/* Fonts */\n#chat, .mes, .mes_text { font-family: \"EB Garamond\", \"Noto Serif SC\", serif !important; }\n.mes_text .name, .mes .ch_name, #chat .mes .name_text { font-family: \"Cinzel\", \"EB Garamond\", serif !important; letter-spacing: .06em; }\n\n/* Message bubbles */\n.mes { --mes-radius: 6px; backdrop-filter: blur(6px); }\n.mes[is_user=\"true\"] .mes_block .mes_text,\n.mes[is_user=\"true\"] { background: #5c2a2a22 !important; border-left: 3px solid #2b3d4f !important; border-radius: 6px 6px 4px 6px !important; }\n.mes[is_user=\"false\"] .mes_block .mes_text,\n.mes[is_user=\"false\"] { background: #ddd5c5 !important; border-left: 3px solid #5c2a2a !important; border-radius: 6px 6px 6px 4px !important; }\n.mes .mes_text { color: #1e1c19 !important; }\n.mes[is_user=\"true\"] .mes_text { color: #ece7dc !important; }\n\n/* Narration (italic) lines */\n.mes_text em, .mes_text i { color: #6c655b; font-style: italic; letter-spacing: .04em; }\n.mes_text em::before, .mes_text i::before { content: \"〔 \"; }\n.mes_text em::after, .mes_text i::after { content: \" 〕\"; }\n\n/* Avatar */\n.mes .avatar { border: 2px solid #9d7f3a; box-shadow: 0 0 0 1px rgba(50,40,30,.2); }\n\n/* Status-bar hint: style <status> blocks produced by regex */\n.status-bar, .stat-bar, [class*=\"status\"] .bar { background: rgba(250,248,243,.88); border: 1px solid rgba(50,40,30,.2); border-radius: 6px; font-family: \"JetBrains Mono\", monospace; color: #1e1c19; }\n.status-bar .bar-fill, .stat-bar .bar-fill { background: linear-gradient(90deg, #5c2a2a, #2b3d4f); }\n\n\n\n\n/* Atelier: paper grain */\n#chat::before { content: \"\"; position: fixed; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>\"); }\n/* Atelier — theme ends */"
+}

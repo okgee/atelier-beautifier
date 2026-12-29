@@ -1,0 +1,92 @@
+[
+  {
+    "key": "wuxia",
+    "title": "沧浪剑歌",
+    "genre": "武侠",
+    "theme": "铁衣",
+    "layout": "scroll",
+    "stats": "生命 / 内力 / 体力 / 羁绊",
+    "file": "themes/atelier-wuxia.json"
+  },
+  {
+    "key": "fantasy",
+    "title": "灰烬王座",
+    "genre": "奇幻",
+    "theme": "炉火",
+    "layout": "banner",
+    "stats": "生命 / 精神 / 状态",
+    "file": "themes/atelier-fantasy.json"
+  },
+  {
+    "key": "romance",
+    "title": "春日来信",
+    "genre": "恋爱",
+    "theme": "樱讯",
+    "layout": "floating",
+    "stats": "好感 / 心情 / 时间 / 地点",
+    "file": "themes/atelier-romance.json"
+  },
+  {
+    "key": "horror",
+    "title": "雾中宅",
+    "genre": "恐怖",
+    "theme": "烛影",
+    "layout": "lantern",
+    "stats": "线索 / 理智 / 时辰 / 信任",
+    "file": "themes/atelier-horror.json"
+  },
+  {
+    "key": "historical",
+    "title": "长安异闻录",
+    "genre": "历史",
+    "theme": "碑铭",
+    "layout": "plaque",
+    "stats": "生命 / 精神 / 状态",
+    "file": "themes/atelier-historical.json"
+  },
+  {
+    "key": "scifi",
+    "title": "远航者",
+    "genre": "科幻",
+    "theme": "霜轨",
+    "layout": "hud",
+    "stats": "线索 / 理智 / 时辰 / 信任",
+    "file": "themes/atelier-scifi.json"
+  },
+  {
+    "key": "modern",
+    "title": "深夜便利店",
+    "genre": "现代",
+    "theme": "白噪",
+    "layout": "floating",
+    "stats": "好感 / 心情 / 时间 / 地点",
+    "file": "themes/atelier-modern.json"
+  },
+  {
+    "key": "xianxia",
+    "title": "青冥剑宗",
+    "genre": "仙侠",
+    "theme": "云岫",
+    "layout": "scroll",
+    "stats": "灵力 / 气血 / 境界 / 心境",
+    "file": "themes/atelier-xianxia.json"
+  },
+  {
+    "key": "cyberpunk",
+    "title": "霓虹雨",
+    "genre": "赛博朋克",
+    "theme": "霓虹雨",
+    "layout": "hud-edges",
+    "stats": "生命 / 精神 / 状态",
+    "file": "themes/atelier-cyberpunk.json"
+  },
+  {
+    "key": "noir",
+    "title": "雾港来信",
+    "genre": "悬疑",
+    "theme": "雾港",
+    "layout": "noir",
+    "stats": "线索 / 理智 / 时辰 / 信任",
+    "file": "themes/atelier-noir.json"
+  }
+]

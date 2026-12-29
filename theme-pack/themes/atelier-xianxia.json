@@ -1,0 +1,22 @@
+{
+  "name": "Atelier · 云岫",
+  "main_text_color": "#2b2a26",
+  "italics_text_color": "#5b342d",
+  "quote_text_color": "#4b4840",
+  "blurred_text_color": "#7a7468",
+  "shadow_color": "rgba(0,0,0,0.5)",
+  "chat_tint_color": "#f3efe6",
+  "user_mes_blur_tint_color": "#b5473a",
+  "bot_mes_blur_tint_color": "#e9e2d3",
+  "shadow_width": 1,
+  "font_scale": 1,
+  "blur_strength": 0,
+  "chat_width": 100,
+  "chat_display": "bubbles",
+  "avg_bg_prompt_darker": false,
+  "no_borders": false,
+  "waifu_mode": false,
+  "avatar_style": "square",
+  "font": "\"Noto Serif SC\", serif",
+  "custom_css": "/* Atelier theme \"云岫\" — generated for \"青冥剑宗\" (仙侠 / scroll) */\n/* Fonts */\n#chat, .mes, .mes_text { font-family: \"Noto Serif SC\", serif !important; }\n.mes_text .name, .mes .ch_name, #chat .mes .name_text { font-family: \"Noto Serif SC\", serif !important; letter-spacing: .06em; }\n\n/* Message bubbles */\n.mes { --mes-radius: 4px; backdrop-filter: blur(6px); }\n.mes[is_user=\"true\"] .mes_block .mes_text,\n.mes[is_user=\"true\"] { background: #b5473a22 !important; border-left: 3px solid #3f5d4e !important; border-radius: 4px 4px 4px 4px !important; }\n.mes[is_user=\"false\"] .mes_block .mes_text,\n.mes[is_user=\"false\"] { background: #e9e2d3 !important; border-left: 3px solid #b5473a !important; border-radius: 4px 4px 4px 4px !important; }\n.mes .mes_text { color: #2b2a26 !important; }\n.mes[is_user=\"true\"] .mes_text { color: #f3efe6 !important; }\n\n/* Narration (italic) lines */\n.mes_text em, .mes_text i { color: #7a7468; font-style: italic; letter-spacing: .04em; }\n.mes_text em::before, .mes_text i::before { content: \"〔 \"; }\n.mes_text em::after, .mes_text i::after { content: \" 〕\"; }\n\n/* Avatar */\n.mes .avatar { border: 2px solid #b8923f; box-shadow: 0 0 0 1px rgba(60,50,40,.18); }\n\n/* Status-bar hint: style <status> blocks produced by regex */\n.status-bar, .stat-bar, [class*=\"status\"] .bar { background: rgba(255,253,247,.82); border: 1px solid rgba(60,50,40,.18); border-radius: 4px; font-family: \"JetBrains Mono\", monospace; color: #2b2a26; }\n.status-bar .bar-fill, .stat-bar .bar-fill { background: linear-gradient(90deg, #b5473a, #3f5d4e); }\n\n\n\n/* Scroll: brush-stroke side marks, no bubble fill */\n.mes { background: transparent !important; border-radius: 0 !important; }\n.mes[is_user=\"false\"] { border-left: 3px solid #b5473a !important; }\n.mes[is_user=\"true\"] { border-right: 3px solid #3f5d4e !important; color: #3f5d4e !important; }\n\n/* Atelier: paper grain */\n#chat::before { content: \"\"; position: fixed; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>\"); }\n/* Atelier — theme ends */"
+}

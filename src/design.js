@@ -60,16 +60,20 @@ const FONT_SETS = {
   cinzel:   { display: '"Cinzel", "EB Garamond", serif', body: '"EB Garamond", "Noto Serif SC", serif', ui: '"Noto Sans SC", sans-serif', mono: '"JetBrains Mono", monospace' },
 };
 
+const GENRE_ALIASES = { '仙侠':'xianxia','修仙':'xianxia','修真':'xianxia','武侠':'wuxia','江湖':'wuxia','奇幻':'fantasy','玄幻':'fantasy','魔法':'fantasy','科幻':'scifi','太空':'scifi','星际':'scifi','赛博朋克':'cyberpunk','赛博':'cyberpunk','悬疑':'mystery','推理':'mystery','侦探':'mystery','恐怖':'horror','惊悚':'horror','怪谈':'horror','恋爱':'romance','爱情':'romance','校园':'romance','青春':'romance','历史':'historical','古代':'historical','架空历史':'historical','现代':'modern','都市':'modern','日常':'modern','xianxia':'xianxia','wuxia':'wuxia','fantasy':'fantasy','scifi':'scifi','science fiction':'scifi','cyberpunk':'cyberpunk','mystery':'mystery','horror':'horror','romance':'romance','historical':'historical','modern':'modern' };
 function detectGenre(work) {
+  // Explicit genre field wins: if the author says it's horror, a stray "诅咒" must not make it fantasy.
+  const g = String(work.genre || '').trim().toLowerCase();
+  if (GENRE_ALIASES[g]) return GENRE_ALIASES[g];
   const text = [work.genre, work.world, work.gameplay, work.tone, work.title, work.protagonist?.name, ...(work.tags || [])].filter(Boolean).join(' ').toLowerCase();
   const rules = [
     ['xianxia', /仙|修真|修仙|灵气|境界|筑基|金丹|元婴|飞升|宗门|道法/],
     ['wuxia', /武|侠|江湖|门派|剑客|内力|轻功/],
     ['cyberpunk', /赛博|义体|黑客|霓虹|仿生|脑机|corp|neon|cyber/],
     ['scifi', /科幻|星际|太空|舰|外星|ai|机器人|虫洞|殖民|scifi|space/],
+    ['horror', /恐怖|鬼|诡异|克苏鲁|怪谈|诅咒|疯|horror|sanity|madness/],
     ['fantasy', /魔法|精灵|龙|矮人|王国|骑士|咒|巫师|fantasy|magic|elf|dragon/],
     ['mystery', /侦探|推理|悬案|谜|线索|凶手|诡计|mystery|detective/],
-    ['horror', /恐怖|鬼|诡异|克苏鲁|怪谈|诅咒|疯|horror|sanity|madness/],
     ['romance', /恋|爱|校园|青春|告白|青梅|romance|love|school/],
     ['historical', /朝|帝|将军|宫廷|战争|民国|战国|三国|history|dynasty/],
     ['modern', /都市|现代|公司|咖啡|日常|上班|modern|city|office/],

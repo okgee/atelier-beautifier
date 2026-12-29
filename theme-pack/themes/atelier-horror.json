@@ -1,0 +1,22 @@
+{
+  "name": "Atelier · 烛影",
+  "main_text_color": "#d8cfc4",
+  "italics_text_color": "#c5928e",
+  "quote_text_color": "#b4aaa0",
+  "blurred_text_color": "#7d726a",
+  "shadow_color": "rgba(0,0,0,0.5)",
+  "chat_tint_color": "#0b0a0a",
+  "user_mes_blur_tint_color": "#a3212b",
+  "bot_mes_blur_tint_color": "#121010",
+  "shadow_width": 1,
+  "font_scale": 1,
+  "blur_strength": 10,
+  "chat_width": 65,
+  "chat_display": "bubbles",
+  "avg_bg_prompt_darker": false,
+  "no_borders": false,
+  "waifu_mode": false,
+  "avatar_style": "circle",
+  "font": "\"Noto Sans SC\", system-ui, sans-serif",
+  "custom_css": "/* Atelier theme \"烛影\" — generated for \"雾中宅\" (恐怖 / lantern) */\n/* Fonts */\n#chat, .mes, .mes_text { font-family: \"Noto Sans SC\", system-ui, sans-serif !important; }\n.mes_text .name, .mes .ch_name, #chat .mes .name_text { font-family: \"Noto Sans SC\", system-ui, sans-serif !important; letter-spacing: .06em; }\n\n/* Message bubbles */\n.mes { --mes-radius: 8px; backdrop-filter: blur(6px); }\n.mes[is_user=\"true\"] .mes_block .mes_text,\n.mes[is_user=\"true\"] { background: #a3212b22 !important; border-left: 3px solid #3c4a3a !important; border-radius: 8px 8px 4px 8px !important; }\n.mes[is_user=\"false\"] .mes_block .mes_text,\n.mes[is_user=\"false\"] { background: #121010 !important; border-left: 3px solid #a3212b !important; border-radius: 8px 8px 8px 4px !important; }\n.mes .mes_text { color: #d8cfc4 !important; }\n.mes[is_user=\"true\"] .mes_text { color: #d8cfc4 !important; }\n\n/* Narration (italic) lines */\n.mes_text em, .mes_text i { color: #7d726a; font-style: italic; letter-spacing: .04em; }\n.mes_text em::before, .mes_text i::before { content: \"〔 \"; }\n.mes_text em::after, .mes_text i::after { content: \" 〕\"; }\n\n/* Avatar */\n.mes .avatar { border: 2px solid #7d6b4a; box-shadow: 0 0 0 1px rgba(160,140,120,.18); }\n\n/* Status-bar hint: style <status> blocks produced by regex */\n.status-bar, .stat-bar, [class*=\"status\"] .bar { background: rgba(18,16,16,.86); border: 1px solid rgba(160,140,120,.18); border-radius: 8px; font-family: \"JetBrains Mono\", monospace; color: #d8cfc4; }\n.status-bar .bar-fill, .stat-bar .bar-fill { background: linear-gradient(90deg, #a3212b, #3c4a3a); }\n\n\n/* Noir/Lantern: centered letterbox, no bubbles */\n.mes { background: transparent !important; border: 0 !important; text-align: center; max-width: 760px; margin: 0 auto; }\n.mes[is_user=\"true\"] .mes_text { color: #7d6b4a !important; font-style: italic; }\n\n\n/* Atelier: paper grain */\n#chat::before { content: \"\"; position: fixed; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: multiply;\n  background-image: url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>\"); }\n#chat::after { content: \"\"; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.5) 100%); }\n/* Atelier — theme ends */"
+}
