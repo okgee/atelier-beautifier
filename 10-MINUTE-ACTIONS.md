@@ -59,7 +59,10 @@
 - **A.** 登录 PayPal → 设置 → 网站付款 → 开启 Website Payments Standard
 - **B.** 创建 **PayPal.me** 链接（个人账户即可）→ 告诉我用户名
 
-### ③ rustLabs（10 分钟）— 离钱最近的一扇门
+### ★ rustLabs（10 分钟）— **唯一一条端到端验证过的收款路径**
+**Dots 官方支持国家表：China ✔️ Local Bank Transfer + ✔️ Wire Transfer。**
+→ 报酬可以直接打到你的中国银行卡。不需要 PayPal、不需要爱发电、不需要 Wise。
+
 - 条件：**$20–100/hr，"No interviews and no calls"**，工作就是写任务 + 参考解 + 测试
 - 账号已建好：`experts.rustlabs.ai` → `admin@aipayminder.com` / `RustLabs!2026_zs`
 - 申请表第 1 步已填（Zhengshou Zhou / ML Engineer），**你只需填**：手机号、生日、学历、上传简历
