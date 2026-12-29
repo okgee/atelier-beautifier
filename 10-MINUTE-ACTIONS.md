@@ -48,20 +48,39 @@
 
 ---
 
-## 现状（08:35 更新）
-| 线 | 状态 | 卡在哪 |
-|---|---|---|
-| V2EX ¥20,000 甲方 | 邮件已发 ×2，Demo 已上线 | **需要你跟帖**（他被 AI 邮件淹没） |
-| Brix ×2 | 邮件 ×4（可能未送达）+ **官网表单 ×1（确认到达）** | 等微信/邮件回复 |
-| **Upwork** | **你已注册（02:13），邮箱已验证，审批中（24h 内）** | 批准后用 `docs/UPWORK-KICKSTART.md` 填 profile + 投 proposal（§8 有 4 份针对真实 job 的） |
-| **Brix** | **08:30 通过官网表单提交申请成功**（"Application received"），分类 Human data / RL environments，联系方式留了你的微信号 | **他们可能加你微信——请留意好友申请**；如果加了，对方是 Brix 团队，直接谈 paid trial |
-| 爱发电 | 产品 + 自动发货已就绪 | **需要你登录**（账号非邮箱注册） |
-| **邮件通道** | Resend 干净通道已打通，**只差 1 条 CNAME** | 见下面的决策请求 |
-| EastBridge | **公网真正可用**（修了 nginx 子路径 + JS 路径 bug） | 没有客户 |
+## 你醒来后按这个顺序做（11:40 更新，每条都是硬阻塞）
 
-### 新增的 1 分钟动作：补 1 条 Cloudflare CNAME
-在 Cloudflare → siemail.xyz → DNS 加：
-`CNAME · send.notify · send.forge.rmta.net · 灰云（DNS only）`
-加完告诉我，我立刻把 Brix / 甲方的邮件从干净通道重发。
+### ① 爱发电用户名（30 秒）— 最关键
+`afdian.com/a/zhengshou` 返回 **"用户不存在"**。你真实的爱发电用户名是什么？
+→ 告诉我，我把 GitHub Sponsor 按钮 / Demo / 主题页全部换回正确链接。**在那之前所有赞助入口都指向邮箱。**
 
-**钱：¥0。** 所有"已完成"都是材料，不是收入。
+### ② PayPal（2 选 1，5 分钟）
+实测 `843532172@qq.com` 的 PayPal xclick 链接返回 `EWP_SETTINGS`（未启用商家付款）。
+- **A.** 登录 PayPal → 设置 → 网站付款 → 开启 Website Payments Standard
+- **B.** 创建 **PayPal.me** 链接（个人账户即可）→ 告诉我用户名
+
+### ③ rustLabs（10 分钟）— 离钱最近的一扇门
+- 条件：**$20–100/hr，"No interviews and no calls"**，工作就是写任务 + 参考解 + 测试
+- 账号已建好：`experts.rustlabs.ai` → `admin@aipayminder.com` / `RustLabs!2026_zs`
+- 申请表第 1 步已填（Zhengshou Zhou / ML Engineer），**你只需填**：手机号、生日、学历、上传简历
+- **简历已生成**：`docs/Zhengshou-Zhou-Resume.pdf`（单页，全部可验证事实）或 `github.com/okgee/atelier-beautifier/portfolio/Zhengshou-Zhou-Resume.pdf`
+
+### ④ Cloudflare CNAME（1 分钟）— 解锁邮件
+`CNAME · send.notify · send.forge.rmta.net · 灰云` → 我立刻重发 Brix / 甲方邮件
+
+### ⑤ 留意
+- 微信 `fgdct8` 好友申请（可能是 Brix）
+- Upwork 审批邮件（12h 了）
+
+## 现状（11:40）
+| 线 | 状态 |
+|---|---|
+| **Brix** | 官网表单确认到达（08:30），分类 Human data / RL environments，留了微信 |
+| **FoundryAI** | Expert Network 表单确认到达（09:55），Software Developer + Post-Training Reviewer |
+| **rustLabs** | 账号就绪，等你填个人信息（③） |
+| Upwork | 审批中 |
+| V2EX 甲方 | 需你跟帖（`docs/V2EX-REPLIES.md`） |
+| 收款通道 | **PayPal 和爱发电都是死链**，等你修（①②） |
+| 流量 | Atelier GitHub 14 天 0 访问；IndexNow 已提交，等搜索引擎抓取 |
+
+**钱：¥0。** 今天 2 个确认触达 + 1 个账号就绪，都是"滚动审核"。没有一条渠道能当场产钱——在收款通道修好之前，即使有客户也收不到。
