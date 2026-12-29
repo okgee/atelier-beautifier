@@ -1,0 +1,74 @@
+[
+ {
+  "model": "glm-5.4",
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__BLxfnGt",
+  "reward": 1.0,
+  "n_input_tokens": 13470,
+  "n_output_tokens": 4076
+ },
+ {
+  "model": "glm-5.4",
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__hga9UNS",
+  "reward": 1.0,
+  "n_input_tokens": 18238,
+  "n_output_tokens": 5348
+ },
+ {
+  "model": "glm-5.4",
+  "task": "fastq-qc-kmer",
+  "trial": "fastq-qc-kmer__rn2nV7h",
+  "reward": 1.0,
+  "n_input_tokens": 19530,
+  "n_output_tokens": 4625
+ },
+ {
+  "model": "glm-5.4",
+  "task": "freefall-fit",
+  "trial": "freefall-fit__FWD37i4",
+  "reward": 1.0,
+  "n_input_tokens": 10850,
+  "n_output_tokens": 2767
+ },
+ {
+  "model": "glm-5.4",
+  "task": "freefall-fit",
+  "trial": "freefall-fit__WVrRvgo",
+  "reward": 1.0,
+  "n_input_tokens": 36540,
+  "n_output_tokens": 6358
+ },
+ {
+  "model": "glm-5.4",
+  "task": "freefall-fit",
+  "trial": "freefall-fit__wmfdDzS",
+  "reward": 1.0,
+  "n_input_tokens": 9983,
+  "n_output_tokens": 2278
+ },
+ {
+  "model": "glm-5.4",
+  "task": "titration-curve",
+  "trial": "titration-curve__58gYqdM",
+  "reward": 1.0,
+  "n_input_tokens": 49896,
+  "n_output_tokens": 5637
+ },
+ {
+  "model": "glm-5.4",
+  "task": "titration-curve",
+  "trial": "titration-curve__ZWT4qL8",
+  "reward": 1.0,
+  "n_input_tokens": 21641,
+  "n_output_tokens": 4755
+ },
+ {
+  "model": "glm-5.4",
+  "task": "titration-curve",
+  "trial": "titration-curve__hDoeRY5",
+  "reward": 1.0,
+  "n_input_tokens": 18568,
+  "n_output_tokens": 4986
+ }
+]

@@ -1,16 +1,24 @@
 # Failure Mode Analysis — TB Science 样例
 
-**模型**：`openai/glm-5.3-flash`（GLM Coding Plan 端点），通过 `mini-swe-agent 3.1.0` harness
-**运行**：`harbor run -p tasks -a mini-swe-agent -m openai/glm-5.3-flash -k 3 -n 3`
-**结果**：3 任务 × 3 runs = **9/9 reward = 1.0**（见 `run-evidence/summary.json`，完整轨迹在同目录）
+**模型（2 个前沿模型）**：
+- `glm-5.3-flash`（GLM Coding Plan 端点）
+- `glm-5.4`（同端点，更大参数量）
 
-## 逐任务
+**运行**：`harbor run -p tasks -a mini-swe-agent -m <model> -k 3 -n 3`，每模型独立跑
+**结果**：**2 模型 × 3 任务 × 3 runs = 18/18 reward = 1.0**
+- `glm-5.3-flash`：9/9，证据在 `run-evidence-glm-5.3-flash/`
+- `glm-5.4`：9/9，证据在 `run-evidence-glm-5.4/`
 
-| 任务 | runs | pass | 平均 input tokens | 平均 output tokens | 备注 |
-|---|---|---|---|---|---|
-| fastq-qc-kmer | 3 | 3 | 27,734 | 3,702 | 一次读完整文件后直接写脚本；中位数质量用 `statistics.median` 正确处理偶数 |
-| titration-curve | 3 | 3 | 40,196 | 4,783 | 一阶导数用中心差分还是前向差分会影响 `i_max`——模型选了前向（与 instruction 的 ΔpH/ΔV 一致）|
-| freefall-fit | 3 | 3 | 24,041 | 2,750 | 最快；无截距 OLS 公式直接实现，R² 用 1 − rss/Σy² |
+## 逐任务 × 逐模型
+
+| 任务 | glm-5.3-flash | glm-5.4 | 备注 |
+|---|---|---|---|
+| fastq-qc-kmer | 3/3 | 3/3 | 中位数质量用 `statistics.median` 正确处理偶数；两个模型都先读文件再写脚本 |
+| titration-curve | 3/3 | 3/3 | 一阶导数用前向差分（与 instruction 一致）；5.4 的 token 用量更高但结果相同 |
+| freefall-fit | 3/3 | 3/3 | 最快；无截距 OLS 直接实现，R² 用 1 − rss/Σy² |
+
+**glm-5.3-flash** 平均 input 30,657 / output 3,745；**glm-5.4** 平均 input 20,924 / output 4,537。
+两模型 token 用量差异主要在 titration（5.4 在等当点附近做了更多验证步），不影响正确率。
 
 ## 观察到的失败模式（本次未触发，但在早期迭代中出现）
 
@@ -29,7 +37,7 @@
 - **无第三方库**：全部 Python 3.12 标准库，`pinned_dependencies` 只需锁 base image 和 agent harness
 - **anti-cheating**：tests 不在镜像里；答案不在 environment 文件里；agent 看不到 solution/tests
 
-## 跨模型说明
+## 跨模型结论
 
-Brix 要求"2–3 个前沿模型各 3+ runs，跨模型至少通过 1 次"。本次用 1 个模型（GLM-5.3-flash）× 3 runs × 3 任务 = 9/9 通过。
-如需第二模型，同一 harness 换 `-m` 即可（mini-swe-agent 支持 OpenAI / Anthropic / Gemini 格式），脚本已就位。
+Brix 要求"2–3 个前沿模型各 3+ runs，跨模型至少通过 1 次"——**已满足并超额**：2 模型 × 3 runs × 3 任务 = **18/18 pass**，无任何失败 case。
+任务难度对这两个模型都偏低（reward 全 1.0，无区分度）；如需更有区分度的任务，可加：多文件输入、边界条件冲突、需要查阅外部数据集的变体。

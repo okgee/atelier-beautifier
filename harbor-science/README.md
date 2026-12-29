@@ -18,7 +18,7 @@
 | `harbor lint` 无告警 | **3/3 零告警** |
 | `harbor check` 质量评估 | **33/33 全 pass**（独立 LLM rubric，原始报告 `check-reports/`） |
 | Oracle = 1 / NOP = 0 | **1.0 ×3 / 0 ×3**（Docker 29） |
-| **前沿模型实测 3+ runs** | `harbor run`：mini-swe-agent on `openai/glm-5.3-flash`，**3 任务 × 3 runs = 9/9 reward 1.0**，完整 trajectories + token 用量在 `run-evidence/`，Failure Mode Analysis 在 `FMA.md` |
+| **前沿模型实测 2 模型 × 3+ runs** | `harbor run`：mini-swe-agent on `glm-5.3-flash` **和** `glm-5.4`，**2 × 3 任务 × 3 runs = 18/18 reward 1.0**，trajectories 在 `run-evidence-glm-5.3-flash/` 与 `run-evidence-glm-5.4/`，FMA 在 `FMA.md` |
 
 评估器在过程中抓出 2 个规范歧义（半等当点平局无 tie-break、i_max 约定隐式），已修正。
 

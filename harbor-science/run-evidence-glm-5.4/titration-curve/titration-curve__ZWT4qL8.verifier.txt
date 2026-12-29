@@ -1,0 +1,13 @@
+  PASS veq_ml = 25.00
+  PASS ph_half_eq
+  PASS pka_est
+  PASS i_max
+  PASS jump_start_ml
+  PASS jump_end_ml
+  PASS max_dpH_dV
+  PASS buffer_start_ml
+  PASS buffer_end_ml
+  PASS n_points
+  PASS is_monotonic
+  PASS ph_min
+  PASS ph_max
