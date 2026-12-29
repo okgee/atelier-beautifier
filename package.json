@@ -3,10 +3,35 @@
   "version": "1.0.0",
   "description": "Atelier — paste a character/work JSON, get a SillyTavern UI theme + status-bar Regex HUD. 10 genres, 8 layout archetypes.",
   "type": "module",
-  "bin": { "atelier": "./bin/atelier.js" },
-  "files": ["bin", "src", "samples.json", "README.md"],
+  "bin": {
+    "atelier": "./bin/atelier.js"
+  },
+  "files": [
+    "README.md",
+    "bin",
+    "samples.json",
+    "src",
+    "test"
+  ],
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/okgee/atelier-beautifier" },
-  "keywords": ["sillytavern", "sillytavern-theme", "regex-hud", "status-bar", "character-card", "ai-roleplay", "ui-generator"],
-  "engines": { "node": ">=22.13" }
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/okgee/atelier-beautifier"
+  },
+  "keywords": [
+    "sillytavern",
+    "sillytavern-theme",
+    "regex-hud",
+    "status-bar",
+    "character-card",
+    "ai-roleplay",
+    "ui-generator"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "demo": "node bin/atelier.js samples.json --key xianxia --out ./atelier-out"
+  }
 }
