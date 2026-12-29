@@ -1,0 +1,42 @@
+email,name,country,source,signup_at
+gb1@example.co.uk,GB 1,UK,reddit,2026-12-13T09:00:00Z
+frank@example.com,User 5,usa,v2ex,2026-12-15T10:00:00Z
+de3@example.de,DE  3  ,DE,fiverr,2026-12-16T08:00:00Z
+unknown.name@example.com,   ,US,fiverr,2026-12-19T03:00:00Z
+,Bad 5,fr,reddit,2026-12-19T00:00:00Z
+gb3@example.co.uk,GB 3,英国,reddit,2026-12-15T09:00:00Z
+mallory@example.com,User 10,Us,fiverr,2026-12-10T10:00:00Z
+gb2@example.co.uk,GB 2,United Kingdom,reddit,2026-12-14T09:00:00Z
+ALICE@example.com,Alice Dup,us,twitter,2026-12-20T10:00:00Z
+not-an-email,Bad 1,us,reddit,2026-12-19T00:00:00Z
+a@b,Bad 2,us,reddit,2026-12-19T00:00:00Z
+fr0@example.fr,FR 0,fr,v2ex,2026-12-14T07:00:00Z
+ivan@example.com,User 8,美国,v2ex,2026-12-18T10:00:00Z
+alice@example.com,User 0,us,reddit,2026-12-10T10:00:00Z
+de0@example.de,DE  0  ,de,fiverr,2026-12-13T08:00:00Z
+xx1@example.com,XX One,Brazil,reddit,2026-12-17T04:00:00Z
+bob@example.com ,Bob Dup,US,v2ex,2026-12-11T10:00:00Z
+de2@example.de,DE  2  ,德国,fiverr,2026-12-15T08:00:00Z
+spaces in@example.com,Bad 4,de,v2ex,2026-12-19T00:00:00Z
+cn1@example.cn,CN 1,中国,wechat,2026-12-17T05:00:00Z
+gb5@example.co.uk,GB 5,uk,reddit,2026-12-17T09:00:00Z
+jp2@example.jp,JP 2,日本,reddit,2026-12-17T06:00:00Z
+fr3@example.fr,FR 3,FR,v2ex,2026-12-17T07:00:00Z
+gb4@example.co.uk,GB 4,GB,reddit,2026-12-16T09:00:00Z
+fr2@example.fr,FR 2,法国,v2ex,2026-12-16T07:00:00Z
+heidi@example.com,User 7,United States,fiverr,2026-12-17T10:00:00Z
+jp1@example.jp,JP 1,Japan,reddit,2026-12-16T06:00:00Z
+jp0@example.jp,JP 0,jp,reddit,2026-12-15T06:00:00Z
+cn0@example.cn,CN 0,cn,wechat,2026-12-16T05:00:00Z
+carol@example.com,User 2,United States,v2ex,2026-12-12T10:00:00Z
+bob@example.com,User 1,USA,fiverr,2026-12-11T10:00:00Z
+gb0@example.co.uk,GB 0,gb,reddit,2026-12-12T09:00:00Z
+@nodomain.com,Bad 3,gb,fiverr,2026-12-19T00:00:00Z
+de4@example.de,DE  4  ,germany,fiverr,2026-12-17T08:00:00Z
+grace@example.com,User 6,us,reddit,2026-12-16T10:00:00Z
+xx2@example.com,XX Two,,v2ex,2026-12-18T04:00:00Z
+erin@example.com,User 4,US,fiverr,2026-12-14T10:00:00Z
+dave@example.com,User 3,美国,reddit,2026-12-13T10:00:00Z
+fr1@example.fr,FR 1,France,v2ex,2026-12-15T07:00:00Z
+judy@example.com,User 9,US,reddit,2026-12-19T10:00:00Z
+de1@example.de,DE  1  ,Germany,fiverr,2026-12-14T08:00:00Z
