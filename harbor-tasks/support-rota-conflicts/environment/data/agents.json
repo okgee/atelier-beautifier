@@ -1,0 +1,3 @@
+[{"id":"cs1","tz":"Asia/Shanghai","shift":["09:00","18:00"]},
+ {"id":"cs2","tz":"Europe/London","shift":["09:00","17:00"]},
+ {"id":"cs3","tz":"America/New_York","shift":["10:00","19:00"]}]

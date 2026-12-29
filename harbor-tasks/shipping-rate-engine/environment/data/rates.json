@@ -1,0 +1,4 @@
+{"Z1":{"first_kg":9.5,"next_kg":3.2,"fuel_surcharge":0.12,"remote_surcharge":4.0,"remote_postcodes":["99","98","96"]},
+ "Z2":{"first_kg":11.0,"next_kg":4.0,"fuel_surcharge":0.15,"remote_surcharge":5.5,"remote_postcodes":["BT","IM","GY"]},
+ "Z3":{"first_kg":8.0,"next_kg":2.6,"fuel_surcharge":0.10,"remote_surcharge":3.0,"remote_postcodes":[]},
+ "Z4":{"first_kg":13.0,"next_kg":5.0,"fuel_surcharge":0.18,"remote_surcharge":6.0,"remote_postcodes":["08","09"]}}
