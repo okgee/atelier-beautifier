@@ -44,3 +44,15 @@ samples.json    三部示例作品（仙侠 / 赛博朋克 / 悬疑）
 
 ## 导出为 SillyTavern 主题
 点「导出酒馆主题」得到 JSON，在酒馆 **User Settings → UI Theme → Import** 导入即可。`st-themes/` 内附三套示例（仙侠 / 赛博朋克 / 悬疑）。
+
+## 其他作品：EastBridge Sourcing
+
+同一套业务流程也做成了一个真实可用的平台——粘贴淘宝 / 1688 / JD 链接，即时美元报价，PayPal 付款，订单跟踪，管理后台。Node 零运行时依赖 + SQLite + Docker，22 个测试，支持反向代理子路径部署。
+
+[![EastBridge](https://raw.githubusercontent.com/okgee/atelier-beautifier/main/portfolio/eastbridge-home-hero.png)](https://www.aipayminder.com/eastbridge/)
+
+| 报价引擎 | 手机端 |
+|---|---|
+| [![quote](https://raw.githubusercontent.com/okgee/atelier-beautifier/main/portfolio/eastbridge-quote-result.png)](https://www.aipayminder.com/eastbridge/) | [![mobile](https://raw.githubusercontent.com/okgee/atelier-beautifier/main/portfolio/eastbridge-mobile.png)](https://www.aipayminder.com/eastbridge/) |
+
+→ 在线站点：https://www.aipayminder.com/eastbridge/
