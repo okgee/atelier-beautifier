@@ -5,19 +5,20 @@ mkdir -p /logs/verifier
 python3 - <<'PY'
 import json
 got = json.load(open('/workspace/conflicts.json'))
+# ordering: agent_id asc, then start_utc asc (start_utc taken from calendar.csv; overlap uses its earliest event)
+import csv as _csv
+_start = {}
+for _r in _csv.DictReader(open('/workspace/calendar.csv', newline='', encoding='utf-8')):
+    _start[_r['event_id']] = _r['start_utc']
+def _k(c):
+    ids = c['events'] if c['type'] == 'overlap' else [c['event']]
+    return (c['agent_id'], min(_start[i] for i in ids))
+order_ok = all(_k(got[i-1]) <= _k(got[i]) for i in range(1, len(got)))
 S = set()
 for c in got:
     S.add((c['type'], c['agent_id'], tuple(c['events']) if c['type'] == 'overlap' else c.get('event')))
-expected = {
-  ('overlap', 'cs1', ('E003', 'E004')),          # two meetings intersect
-  ('outside_shift', 'cs1', 'E005'),               # training 19:00 local, after 18:00
-  ('outside_shift', 'cs2', 'E007'),               # meeting crosses shift end
-  ('holiday_shift', 'cs1', 'E001'),               # CN shift on 2026-12-25 local
-}
-forbidden = {
-  ('holiday_shift', 'cs3', 'E009'),               # US agent, 12-25 is US holiday → should FLAG... (see below)
-}
 checks = [
+  ("sorted by agent_id,event", order_ok),
   ('overlap cs1 E003/E004', ('overlap','cs1',('E003','E004')) in S),
   ('no overlap cs2 shift vs meeting (shift excluded)', not any(c[0]=='overlap' and c[1]=='cs2' for c in S)),
   ('outside_shift cs1 E005', ('outside_shift','cs1','E005') in S),

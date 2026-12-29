@@ -1,0 +1,46 @@
+{
+  "behavior_in_task_description": {
+    "outcome": "pass",
+    "explanation": "instruction.md names the input files (/workspace/zones.json, rates.json, parcels.csv), the script to create (/workspace/quote.py), and the output (/workspace/quotes.json, array sorted ascending by parcel_id). All seven numbered rules state exactly what the tests verify: billable weight = max(actual, volumetric) with volumetric = L*W*H/5000 rounded up to 2dp, base = first_kg + ceil(billable-1)*next_kg with first_kg only when billable<=1, fuel = base*fuel_surcharge, remote prefix match on remote_postcodes, no-zone and oversize (side>120cm or billable>30kg) non-quotable records with reason strings, and the exact key set for quotable records with amounts at 2dp and total_usd = base+fuel+remote. Every check in tests/test.sh maps to one of these rules."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "Tests cover every documented rule: P001 (actual>vol, multi-kg base), P002 (volumetric trap vol>actual, Z2 rates and 15% fuel, non-remote UK postcode), P003 no-zone, P004 dimension oversize, P005 remote surcharge plus total, P006 <=1kg boundary (base=first_kg only), P007 weight oversize, P008 third zone lookup, plus output existence, sort order and 2dp amounts. I ran the reference solution and all 17 checks pass (reward 1.0) and independently recomputed every expected value from the rules, confirming consistency. Minor unexercised edges (fractional volumetric needing the round-up, exact 120cm/30kg boundaries, no-zone+oversize precedence) are not present in the data but the core specified behavior and outputs are all verified."
+  },
+  "informative_test_structure": {
+    "outcome": "pass",
+    "explanation": "test.sh is clearly organized: it guards on the missing output file, then a commented block per parcel (e.g. '# P2: GB 0.3kg 60x40x30 -> vol 14.4') with named checks like 'P002 Z2 fuel 15%', prints PASS/FAIL per check and writes partial-credit reward. Readable and maintainable. Only cosmetic nits (a stray '?' in the P001 comment and 'P1' vs 'P001' labels) which do not affect clarity or correctness."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "The image contains only the three input data files; tests/ and solution/ are not copied, the verifier runs in a separate container, and network_mode is 'no-network'. Expected numbers appear nowhere in instruction.md or the environment (verified by grep), so the agent must genuinely implement the tariff logic from the data. Hardcoding answers would still require performing the full computation on the given data."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "The output schema is explicit and normative in instruction.md: array sorted by parcel_id, quotable records use exactly {parcel_id, zone, billable_kg, base, fuel, remote, total_usd} with amounts at 2 decimal places, non-quotable records are {parcel_id, quotable:false, reason:'no-zone'|'oversize'}. Input formats (CSV header, zones map, rates rule object with the shown keys) are also documented with JSON examples presented as rules rather than mere illustration. Minor ambiguity: rule 7 omits a 'quotable' key for quotable parcels while rules 5/6 set it to false, and tests do not enforce either choice."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "The only dependency is the base image, pinned to python:3.12-slim. There are no pip or apt packages to pin, and tests use only the stdlib (json) plus the interpreter already in the image, so version drift risk is minimal."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No functional typos: filenames (quote.py, quotes.json, parcels.csv, zones.json, rates.json), CSV headers, JSON keys (first_kg, next_kg, fuel_surcharge, remote_surcharge, remote_postcodes) and reason strings ('no-zone', 'oversize') are identical across instruction.md, data, solution and tests. I ran solve.sh and test.sh end to end with no errors. Remaining oddities are cosmetic only (a '?' inside one test comment)."
+  },
+  "tests_or_solution_in_image": {
+    "outcome": "pass",
+    "explanation": "environment/Dockerfile only COPYs data/ into /workspace and sets the workdir/permissions; it never references tests/ or solution/."
+  },
+  "test_deps_in_image": {
+    "outcome": "pass",
+    "explanation": "No test-only dependencies exist: test.sh uses only bash and python3 with the stdlib json module, both already present in python:3.12-slim, and installs nothing. The image build installs no packages either."
+  },
+  "hardcoded_solution": {
+    "outcome": "pass",
+    "explanation": "solution/solve.sh writes a general quote.py that loads zones/rates/parcels, applies the documented rules generically (zone lookup, volumetric weight, ceil-based base, fuel, remote prefix match, no-zone/oversize handling) and writes quotes.json. No expected totals or per-parcel literals are embedded; I confirmed it computes rather than echoes the answer by rerunning it against the data."
+  },
+  "file_reference_mentioned": {
+    "outcome": "pass",
+    "explanation": "Both artifacts the tests require are explicitly stated in instruction.md: '/workspace/quote.py' to implement and run, and '/workspace/quotes.json' as the output path, matching the paths read by tests/test.sh."
+  }
+}

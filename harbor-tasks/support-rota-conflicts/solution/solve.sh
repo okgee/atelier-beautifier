@@ -36,7 +36,10 @@ for e in evs:
             out.append({'type': 'holiday_shift', 'agent_id': e['agent_id'], 'event': e['event_id']})
 # order: agent_id, then start_utc of the primary event
 start_of = {e['event_id']: e['s'] for e in evs}
-out.sort(key=lambda x: (x['agent_id'], start_of.get(x.get('event') or x['events'][0])))
+def _key(x):
+    ids = x.get('events') if x['type'] == 'overlap' else [x['event']]
+    return (x['agent_id'], min(start_of[i] for i in ids))
+out.sort(key=_key)
 json.dump(out, open('/workspace/conflicts.json', 'w'), indent=2, default=str)
 print(json.dumps(out, default=str))
 PY

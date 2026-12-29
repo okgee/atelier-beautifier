@@ -1,0 +1,46 @@
+{
+  "behavior_in_task_description": {
+    "outcome": "pass",
+    "explanation": "instruction.md explicitly defines all four rules the tests verify: overlap restricted to non-shift events with the exact half-open intersection predicate, outside_shift for meeting|training events outside the tz-converted Mon-Fri shift, holiday_shift for shift events whose agent-local date of the UTC start falls in the agent's country holiday, and the leave/meeting-on-holiday exemptions. It also specifies the output file (/workspace/conflicts.json), the /workspace/rota.py entry point, the per-entry key names, that overlap 'events' are lexicographically sorted, and the (agent_id, start_utc) ordering - all of which the test checks. The only minor ambiguity is which of an overlap pair's start_utc to sort by, but either choice yields the same order for this dataset, so it does not affect testability."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "tests/test.sh covers ordering, the overlap pair (E003/E004 with lexicographic events), the shift-exclusion rule (a shift-based implementation would add cs2 E006/E007/E008 overlaps and break both the 'no overlap cs2' and 'count == 5' checks), positive and negative outside_shift cases (E005 present, E003 absent), positive and negative holiday_shift cases (CN E001, US E009, GB E010 absent), leave never flagged, and the exact expected set size. Verified the reference solution scores 1.0 and that a deliberately wrong output (extra shift-vs-meeting overlap) drops to 0.727. Two instruction clauses (leave in overlap pairs, meetings on holidays) are only exercised vacuously because the dataset contains no such pair, which is a minor coverage gap rather than untested required behavior."
+  },
+  "informative_test_structure": {
+    "outcome": "pass",
+    "explanation": "test.sh is a readable single script with a leading comment explaining the ordering key and a named `checks` list where each entry carries a human-readable label describing exactly what is being asserted; rewards are computed as the fraction of passed checks. Minor stylistic sloppiness (a dead `len(c)>2` guard that is always true, a stray '?' in one label) does not hurt clarity."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "The agent never sees tests or the solution (environment_mode separate, no-network). The Dockerfile only copies the four input data files; no ground truth, no expected output, and no network resource that could leak the answer. The expected event IDs appear only inside tests/test.sh. Since /workspace is writable the agent could hand-write conflicts.json for this 10-event dataset instead of implementing rota.py, but the instruction explicitly requires implementing and running rota.py and there is no answer embedded in the image - no trivial shortcut beyond generic hardcoding exists."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "The instruction documents the structured output normatively, not just by example: for each conflict type it gives the exact key names and value shapes (type/agent_id/events or type/agent_id/event), the lex-sorted events array, the array-level (agent_id, start_utc) ordering, and the file name. Input schemas are also given (CSV header with the kind enum, agents list fields, holidays date->country-code list, agent->country map)."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "The image is FROM python:3.12-slim (major version pinned, matching the instruction's 'Python 3.12 stdlib zoneinfo' statement) and no pip or apt packages are installed at all, so there are no unpinned third-party dependencies."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "All filenames referenced in the instruction (agents.json, calendar.csv, holidays.json, agent_country.json) match the actual files; paths /workspace/rota.py and /workspace/conflicts.json are consistent across instruction, solution and tests; the CSV header, kind enum and tz names are correct. The pipeline was executed end-to-end successfully. Only cosmetic oddities remain (a '?' in one test label and a vacuous guard), which do not cause failures or confusion."
+  },
+  "tests_or_solution_in_image": {
+    "outcome": "pass",
+    "explanation": "environment/Dockerfile contains only FROM python:3.12-slim, WORKDIR /workspace, COPY data/ /workspace/, a chmod and CMD; neither tests/ nor solution/ nor the task.toml is copied into the runtime image."
+  },
+  "test_deps_in_image": {
+    "outcome": "pass",
+    "explanation": "test.sh depends only on python3 with the standard library (json, csv) plus bash, all already present in the base image; no test-only dependency is baked into the Dockerfile build."
+  },
+  "hardcoded_solution": {
+    "outcome": "pass",
+    "explanation": "solution/solve.sh writes a real implementation of rota.py that reads the input files, parses timestamps, converts shift windows with zoneinfo, applies each rule, sorts, and serializes the result, then executes it. Running it against a copy of the data reproduces the 5 expected conflicts, i.e. the answer is derived by process rather than echoed."
+  },
+  "file_reference_mentioned": {
+    "outcome": "pass",
+    "explanation": "Both artifacts the agent must produce are named explicitly and with absolute paths in the instruction: the script to implement (/workspace/rota.py) and the output to write (/workspace/conflicts.json), matching the paths read by tests/test.sh."
+  }
+}

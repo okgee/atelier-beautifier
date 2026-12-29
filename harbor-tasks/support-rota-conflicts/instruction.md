@@ -4,7 +4,7 @@
 
 - `agents.json` — 客服：`[{"id":"cs1","tz":"Asia/Shanghai","shift":["09:00","18:00"]}]`（`shift` 为本地时间，周一至周五）
 - `calendar.csv` — 本周日程（**UTC** 时间）：`event_id,agent_id,start_utc,end_utc,kind`，`kind` ∈ `shift|meeting|leave|training`
-- `holidays.json` — 法定假日：`{"2026-12-25":["CN"],"2026-12-26":["CN"],"2026-12-25":["US"]}`（日期 → 国家代码列表）
+- `holidays.json` — 法定假日：`{"2026-12-25":["CN","US"],"2026-12-26":["CN"]}`（日期 → 国家代码列表）
 - `agent_country.json` — 客服 → 国家：`{"cs1":"CN"}`
 
 请实现 `/workspace/rota.py` 并运行，输出 `/workspace/conflicts.json`，按 `agent_id` 再按 `start_utc` 排序，列出所有问题：

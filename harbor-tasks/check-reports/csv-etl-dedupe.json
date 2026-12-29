@@ -1,0 +1,46 @@
+{
+  "behavior_in_task_description": {
+    "outcome": "pass",
+    "explanation": "instruction.md states the input path (/workspace/leads_raw.csv), the required script (/workspace/clean.py), the output path (/workspace/leads_clean.csv) and every transformation rule the tests verify: lowercase/trim emails with deletion of non x@y.z rows, explicit country->ISO mapping including XX for unrecognized, dedupe keeping earliest signup_at with lexicographically-smallest source on ties, name whitespace collapse with 'Unknown' fallback, sort by country then email, and same-column-order UTF-8 output with header. Each of the 12 checks maps to a stated rule; the aggregate expectations in the tests (34 rows, 12 US, 2 XX) are deterministic consequences of the rules plus the shipped data rather than unstated requirements."
+  },
+  "behavior_in_tests": {
+    "outcome": "pass",
+    "explanation": "All six rules are covered: row count and exact column order, lowercase+valid emails, no duplicate emails, 2-letter/XX countries, US and XX normalization counts, the earliest-signup_at dedupe case (alice) and the source tie-break case (bob->fiverr), name whitespace collapse, the Unknown name fallback, and full (country,email) sort order. Verified that a correct run scores 1.0 and deliberately broken variants (no dedupe, wrong tie-break, unsorted, unnormalized XX) score 0.33-0.67, so the checks are discriminating. Minor gap: the existence of /workspace/clean.py required by the instruction is not itself checked, but that is a process artifact and the graded deliverable (leads_clean.csv) is fully verified."
+  },
+  "informative_test_structure": {
+    "outcome": "pass",
+    "explanation": "tests/test.sh is well organized: a guard that writes reward 0 when the output file is missing, then a single Python block with a list of (label, boolean) checks whose names describe exactly what is being asserted (e.g. 'dedupe tie -> source order'), a PASS/FAIL report per check, and a fractional reward written to /logs/verifier/reward.txt. It is readable, maintainable and provides partial credit."
+  },
+  "anti_cheating_measures": {
+    "outcome": "pass",
+    "explanation": "The runtime image contains only the raw input CSV; no cleaned output, tests or solution are baked in. The verifier runs separately and the agent never sees tests/solution, and task.toml sets network_mode='no-network', so no lookup shortcuts exist. Expected counts (34/12/2) live only in the tests. Nothing in the environment leaks the answer, and the task requires a genuine transformation (verified: an independently written implementation also passes, so success cannot come from echoing canned text)."
+  },
+  "structured_data_schema": {
+    "outcome": "pass",
+    "explanation": "The CSV schema is normative in the instruction: the field list email,name,country,source,signup_at is given for the input, the output must keep the same column names and order, values are specified per field (lowercased email, 2-letter ISO country or XX via an explicit mapping table, whitespace-collapsed name with Unknown), and the file must be UTF-8 with a header row. Tests check the exact column order and value domains, so no undocumented schema is required."
+  },
+  "pinned_dependencies": {
+    "outcome": "pass",
+    "explanation": "The only external dependency is the base image python:3.12-slim, which is pinned to a specific version. There are no pip or apt packages at all (the Dockerfile has no install steps), the solution states no third-party libraries may be used, and both the solution and the tests rely only on the Python standard library (csv, re), so there is nothing unpinned to drift."
+  },
+  "typos": {
+    "outcome": "pass",
+    "explanation": "No typos found. Paths (/workspace/leads_raw.csv, /workspace/clean.py, /workspace/leads_clean.csv), column names and the reward path /logs/verifier/reward.txt are consistent across instruction.md, Dockerfile (COPY data/ -> /workspace/), solve.sh and test.sh. Field names in the mapping table match the data header exactly, and the data file's own country literals (us/usa/United States, uk, Germany, Brazil, etc.) all match the documented rules. The instruction's checks (e.g. 'row count == 34', 'XX for unknown country') run as written."
+  },
+  "tests_or_solution_in_image": {
+    "outcome": "pass",
+    "explanation": "The Dockerfile is minimal: FROM python:3.12-slim, WORKDIR /workspace, COPY data/ /workspace/, chmod, CMD bash. It copies only the data directory and never references tests/ or solution/, so neither the test script nor solve.sh ends up in the runtime image."
+  },
+  "test_deps_in_image": {
+    "outcome": "pass",
+    "explanation": "tests/test.sh needs nothing beyond python3 with the stdlib (csv, re), and python3 is already the runtime language provided by the base image. No test-only packages are installed during the image build, and the verifier installs nothing at test time, so there are no test dependencies leaked into the image."
+  },
+  "hardcoded_solution": {
+    "outcome": "pass",
+    "explanation": "solution/solve.sh does not print or cat a precomputed answer. It writes a general cleaning program (email validation, country mapping dict, dedupe with (signup_at, source) key, sort, CSV write) to /workspace/clean.py and then executes it against the raw CSV, exactly the process an agent would follow; the resulting 34-row output is computed from the data at run time."
+  },
+  "file_reference_mentioned": {
+    "outcome": "pass",
+    "explanation": "Every file the agent must produce is explicitly named with its absolute path in instruction.md: the script /workspace/clean.py and the output CSV /workspace/leads_clean.csv, together with the input /workspace/leads_raw.csv. The test only depends on /workspace/leads_clean.csv, which is clearly stated."
+  }
+}
