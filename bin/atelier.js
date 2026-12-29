@@ -11,8 +11,7 @@ import { toSillyTavernTheme, toSillyTavernRegex } from '../src/export-st.js';
 const args = process.argv.slice(2);
 const file = args.find((a) => !a.startsWith('--'));
 if (!file) {
-  console.error('Atelier — work → SillyTavern theme + HUD regex\n\nUsage:/n  npx atelier-beautifier <work.json> [--out ./atelier-out]\n\nwork.json: a single work or a {key: work} collection (use --key <name>)
-Fields: title, genre, world, gameplay, tone, protagonist{name,title}, opening{place,time,lines[]}\nGenres: xianxia · wuxia · fantasy · horror · historical · sci-fi · cyberpunk · mystery · romance · modern');
+  console.error('Atelier — work → SillyTavern theme + HUD regex\n\nUsage://n  npx atelier-beautifier <work.json> [--out ./atelier-out] [--key <name>]\n\nwork.json: a single work or a {key: work} collection (use --key <name>)\nFields: title, genre, world, gameplay, tone, protagonist{name,title}, opening{place,time,lines[]}\nGenres: xianxia · wuxia · fantasy · horror · historical · sci-fi · cyberpunk · mystery · romance · modern');
   process.exit(1);
 }
 const outIdx = args.indexOf('--out');
