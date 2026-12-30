@@ -7,7 +7,7 @@ name = "eastbridge/freefall-fit"
 
 [metadata]
 author_name = "zhengshou"
-author_email = "843532172@qq.com"
+author_email = "admin@aipayminder.com"
 difficulty = "medium"
 category = "science"
 tags = ["physics", "kinematics", "least-squares", "error-analysis", "numerical"]
