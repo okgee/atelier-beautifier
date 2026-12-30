@@ -65,7 +65,8 @@
 
 - 条件：**$20–100/hr，"No interviews and no calls"**，工作就是写任务 + 参考解 + 测试
 - 账号已建好：`experts.rustlabs.ai` → `admin@aipayminder.com` / `RustLabs!2026_zs`
-- 申请表**第 1 步已填**（Zhengshou Zhou / ML Engineer）——浏览器 session 还在，你回来直接从手机号开始
+- 申请表**第 1 步已填**（Zhengshou Zhou / ML Engineer / 国家代码 +86 China）——浏览器 session 还在，你回来只需在手机号框输入号码 → Continue
+- ⚠️ 表单状态刷新会丢：如果你回来发现姓名为空，告诉我，我 10 秒重新填好
 - **你只需填 4 项**：手机号（填完点 Continue）→ 生日 → 学历（可勾"I'm currently a student"或留空）→ 上传简历 → 勾 2 个法律声明 → 提交
 - 第 2–3 步（要过了手机号才显示）建议这样填：Years = 8-12 · Country = China · Language = Chinese · LinkedIn 勾"I don't have a LinkedIn profile" · How heard = Search engine · Annotation experience 填：`Built 8 Harbor-format RL tasks (task + reference solution + tests) with independent-LLM rubric and oracle/NOP verification. github.com/okgee/atelier-beautifier/tree/main/harbor-tasks`
 - **简历已生成**：`docs/Zhengshou-Zhou-Resume.pdf`（单页，全部可验证事实）或 `github.com/okgee/atelier-beautifier/portfolio/Zhengshou-Zhou-Resume.pdf`
@@ -89,3 +90,8 @@
 | 流量 | Atelier GitHub 14 天 0 访问；IndexNow 已提交，等搜索引擎抓取 |
 
 **钱：¥0。** 今天 2 个确认触达 + 1 个账号就绪，都是"滚动审核"。没有一条渠道能当场产钱——在收款通道修好之前，即使有客户也收不到。
+
+### rustLabs 第 2 步卡点（12:55 实测）
+点 Continue 后只有 **College / university** 标红，标注 **"Required"**——JS 必填，留空不行。
+→ 填你的真实学校名（英文或拼音都行）。如果没有大学学历：rustLabs 的 FAQ 说 "Working professionals and graduate-level students"，这个字段是硬性的——**填你最高的教育机构**（大专/高职也算），或如实填 "Self-taught" 试试（可能过不了校验，但值得一试）。
+→ 简历上传 `docs/Zhengshou-Zhou-Resume.pdf`；Graduation year 填真实年份或留空（未标红）。
