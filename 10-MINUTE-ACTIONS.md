@@ -48,37 +48,37 @@
 
 ---
 
-## 你醒来后按这个顺序做（11:40 更新，每条都是硬阻塞）
+## 醒来后 3 分钟拿到第一笔钱的路径（13:40 最终版）
 
-### ① 爱发电用户名（30 秒）— 最关键
-`afdian.com/a/zhengshou` 返回 **"用户不存在"**。你真实的爱发电用户名是什么？
-→ 告诉我，我把 GitHub Sponsor 按钮 / Demo / 主题页全部换回正确链接。**在那之前所有赞助入口都指向邮箱。**
+### ★ 唯一一条端到端验证过的路：rustLabs
+**$20–100/hr · 无面试 · Dots 付款 → 中国银行卡 ✔️（Dots 官方支持国表确认）**
 
-### ② PayPal（2 选 1，5 分钟）
-实测 `843532172@qq.com` 的 PayPal xclick 链接返回 `EWP_SETTINGS`（未启用商家付款）。
-- **A.** 登录 PayPal → 设置 → 网站付款 → 开启 Website Payments Standard
-- **B.** 创建 **PayPal.me** 链接（个人账户即可）→ 告诉我用户名
+浏览器已经打开 `experts.rustlabs.ai/apply?continue=1`，第 1 步**已预填**：
+- 姓名 `Zhengshou Zhou` ✓
+- 领域 `ML Engineer` ✓
+- 国家代码 `+86 China` ✓
 
-### ★ rustLabs（10 分钟）— **唯一一条端到端验证过的收款路径**
-**Dots 官方支持国家表：China ✔️ Local Bank Transfer + ✔️ Wire Transfer。**
-→ 报酬可以直接打到你的中国银行卡。不需要 PayPal、不需要爱发电、不需要 Wise。
+**你只需 4 步，约 3 分钟：**
+1. 手机号框输入你的号码 → 点 **Continue**
+2. 第 2 步：Years 选 `8-12 years` · Annotation experience 粘贴这段：
+   ```
+   Built 8 Harbor-format RL tasks (task + reference solution + tests) with independent-LLM rubric and oracle/NOP verification on 2 models. github.com/okgee/atelier-beautifier/tree/main/harbor-tasks
+   ```
+   · Resume 上传 `F://creation//money//.local//Zhengshou-Zhou-Resume.pdf` · **College/university 填你的真实学校**（必填）· Graduation year 真实年份或留空 → Continue
+3. 第 3 步：LinkedIn 勾 "I don't have a LinkedIn profile" · Primary language `Chinese` · Country `China` · 勾 2 个声明（work location same / legally authorized）· Date of birth 真实生日 · How heard `Search engine` → Continue
+4. 第 4 步：Review → Submit
 
-- 条件：**$20–100/hr，"No interviews and no calls"**，工作就是写任务 + 参考解 + 测试
-- 账号已建好：`experts.rustlabs.ai` → `admin@aipayminder.com` / `RustLabs!2026_zs`
-- 申请表**第 1 步已填**（Zhengshou Zhou / ML Engineer / 国家代码 +86 China）——浏览器 session 还在，你回来只需在手机号框输入号码 → Continue
-- ⚠️ 表单状态刷新会丢：如果你回来发现姓名为空，告诉我，我 10 秒重新填好
-- **你只需填 4 项**：手机号（填完点 Continue）→ 生日 → 学历（可勾"I'm currently a student"或留空）→ 上传简历 → 勾 2 个法律声明 → 提交
-- 第 2–3 步（要过了手机号才显示）建议这样填：Years = 8-12 · Country = China · Language = Chinese · LinkedIn 勾"I don't have a LinkedIn profile" · How heard = Search engine · Annotation experience 填：`Built 8 Harbor-format RL tasks (task + reference solution + tests) with independent-LLM rubric and oracle/NOP verification. github.com/okgee/atelier-beautifier/tree/main/harbor-tasks`
-- **简历已生成**：`docs/Zhengshou-Zhou-Resume.pdf`（单页，全部可验证事实）或 `github.com/okgee/atelier-beautifier/portfolio/Zhengshou-Zhou-Resume.pdf`
+⚠️ 如果刷新后姓名变空：告诉我，我 10 秒重填。
 
-### ④ Cloudflare CNAME（1 分钟）— 解锁邮件
-`CNAME · send.notify · send.forge.rmta.net · 灰云` → 我立刻重发 Brix / 甲方邮件
+### 然后（各 1 分钟）
+- 加微信 **`eggacke`**（杭州 AI 短剧 3-10W/月）→ 发 `docs/WEIXIN-HANGZHOU.md` 那段
+- 看一眼 Upwork 审批邮件（已 16h）
 
-### ⑤ 留意
-- 微信 `fgdct8` 好友申请（可能是 Brix）
-- Upwork 审批邮件（12h 了）
+### 已发出、等回复（0 退信，全部被接受）
+Brix RL · Brix Fetching · 甲方 ¥20k · Steadyworks · QA ¥2500/月 · FoundryAI 表单
+→ 任何一家回复"做一个看看"，`docs/PAID-TRIAL-KIT.md` 已备好，24h 内交付。
 
-## 现状（11:40）
+## 现状（13:40）
 | 线 | 状态 |
 |---|---|
 | **Brix** | 官网表单确认到达（08:30），分类 Human data / RL environments，留了微信 |
