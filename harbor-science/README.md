@@ -22,4 +22,4 @@
 
 评估器在过程中抓出 2 个规范歧义（半等当点平局无 tie-break、i_max 约定隐式），已修正。
 
-作者：zhengshou · 843532172@qq.com
+作者：zhengshou · admin@aipayminder.com
