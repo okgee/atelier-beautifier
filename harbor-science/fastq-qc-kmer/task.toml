@@ -7,7 +7,7 @@ name = "eastbridge/fastq-qc-kmer"
 
 [metadata]
 author_name = "zhengshou"
-author_email = "843532172@qq.com"
+author_email = "admin@aipayminder.com"
 difficulty = "medium"
 category = "science"
 tags = ["bioinformatics", "fastq", "quality-control", "k-mer", "sequencing"]
