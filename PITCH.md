@@ -52,7 +52,7 @@
 - 第 4 周：多轮对话编辑器产品化（历史面板、对比视图、导出 HTML/CSS）
 - 验收：按你的 9 步，在线 Demo 走查
 
-邮件：843532172@qq.com ｜ 微信：fgdct8
+邮件：admin@aipayminder.com ｜ 微信：fgdct8
 
 zhengshou
 
