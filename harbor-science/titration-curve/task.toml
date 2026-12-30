@@ -7,7 +7,7 @@ name = "eastbridge/titration-curve"
 
 [metadata]
 author_name = "zhengshou"
-author_email = "843532172@qq.com"
+author_email = "admin@aipayminder.com"
 difficulty = "medium"
 category = "science"
 tags = ["chemistry", "acid-base", "titration", "numerical", "equilibrium"]
