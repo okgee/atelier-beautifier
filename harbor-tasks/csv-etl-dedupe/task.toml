@@ -5,7 +5,7 @@ name = "eastbridge/csv-etl-dedupe"
 
 [metadata]
 author_name = "zhengshou"
-author_email = "843532172@qq.com"
+author_email = "admin@aipayminder.com"
 difficulty = "easy"
 category = "terminal"
 tags = ["etl", "csv", "deduplication", "data-cleaning", "normalization"]
