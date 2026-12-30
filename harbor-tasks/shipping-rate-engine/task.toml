@@ -5,7 +5,7 @@ name = "eastbridge/shipping-rate-engine"
 
 [metadata]
 author_name = "zhengshou"
-author_email = "843532172@qq.com"
+author_email = "admin@aipayminder.com"
 difficulty = "medium"
 category = "office-automation"
 tags = ["business-rules", "json", "edge-cases", "zone-lookup"]
