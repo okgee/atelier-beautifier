@@ -3,7 +3,17 @@
 > Draft article for Smashing Magazine (pitch submitted 2026-12-30). ~2,000 words, vanilla JS.
 > Standing alone, it documents the architecture behind Atelier (github.com/okgee/atelier-beautifier).
 
-Most "describe it, we'll render it" tools share a quiet failure mode. The user says "make the title serif" and the whole page shifts — the accent colour drifts, a sidebar becomes a header, a paragraph of copy they liked is gone. Nothing crashed. The model just re-emitted everything, and everything moved a little.
+The user says "make the title serif." The title becomes serif — and the accent colour drifts from `#c0392b` to `#c53a2c`, the sidebar jumps to the other side, and the subtitle they spent ten minutes on is replaced by a new one. Nothing crashed. The generator just re-emitted everything, and everything moved a little.
+
+This is the quiet failure mode shared by most "describe it, we'll render it" tools, and it is not a bug in the generator. It is the consequence of treating the UI as a *product* that can be regenerated rather than a *function* that can only be evaluated.
+
+**In this article, you'll learn:**
+- Why "regenerate the whole thing" is the root cause of collateral edits, and what to do instead
+- How to represent a UI as a six-key spec so the renderer becomes a pure, testable function
+- How one DOM plus a `data-layout` attribute beats per-layout markup
+- How to compile a natural-language instruction to a patch that touches exactly one spec path — and the test that enforces it
+- How to make undo byte-exact with inverse patches
+- Where a model belongs in this pipeline, and where it must stay out
 
 I spent the last few weeks building a tool that turns a JSON description of a work (a novel, a game, a character) into a themed interactive UI, then lets the user refine it by chat. The hard part was not the rendering. It was making each instruction change exactly one thing and leave the rest pixel-identical. This article is the architecture that came out of that constraint, and the tests that keep it honest.
 
@@ -134,6 +144,13 @@ The analysis layer — going from a work's description to a DesignSpec — is wh
 The patch layer should not be a model. Not because models are bad at it, but because the guarantee in section 4 depends on the patch being *deterministic and inspectable*. A regex table is boring and auditable; a model call is neither. I reserved an LLM interface in the analysis layer and deliberately did not wire it for the first version, so that every result could be reproduced by running the tests.
 
 That is the trade I would make again: use the model where the decision is genuinely open, keep it out of the path where the decision has to be exact.
+
+## Further Reading
+
+- *Design Tokens Community Group*, format modules and the case for tokens over markup
+- *Brad Frost*, Atomic Design — the component-level version of "one DOM, many layouts"
+- *Rich Harris*, "Immutable applications" — the same argument (state as a value, UI as a function) applied to app architecture
+- *Sebastian Markbåge*, "Pure UI" — the original formulation of rendering as a function of state
 
 ---
 
