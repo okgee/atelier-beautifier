@@ -27,4 +27,4 @@
 - `instruction.md` 规则编号与 `test.sh` 检查点一一对应，可追溯
 - 可按贵方 QC Rubric 补 Failure Mode Analysis 与设计规范文档
 
-作者：zhengshou · 843532172@qq.com
+作者：zhengshou · admin@aipayminder.com
