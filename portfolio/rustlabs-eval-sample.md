@@ -48,4 +48,4 @@ Three input CSVs (orders, payments, refunds). Rules: case-insensitive email matc
 
 Source + raw check reports: https://github.com/okgee/atelier-beautifier/tree/main/harbor-tasks
 
-— Zhengshou Zhou · 843532172@qq.com
+— Zhengshou Zhou · admin@aipayminder.com
