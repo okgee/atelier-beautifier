@@ -44,4 +44,4 @@
 归因分类：**规则歧义** / **边界遗漏** / **精度/类型** / **顺序依赖** / **输出格式**。每类对应修改 `instruction.md` 或数据。
 
 ---
-作者：zhengshou · 843532172@qq.com
+作者：zhengshou · admin@aipayminder.com
